@@ -11,10 +11,22 @@ The full project log from `ToDoWeb/README.md` is included below (the original fi
 
 # ToDoWeb — CLFL website: inventarisatie en verbeterplan
 
-Status: **stap 1 (inventarisatie + plan) en stap 2 (ontwerp + navigatie, incl. herijking) afgerond** · laatst bijgewerkt: 14-12-2026
-Wacht op akkoord van de opdrachtgever voor stap 3.
+Status: **stap 1 (inventarisatie + plan) afgerond. Stap 2 is NIET afgerond en staat open (zie §0b).** · laatst bijgewerkt: 14-12-2026
+**Opdrachtgever heeft gezegd: nog niet aan de website zelf werken tot hij het zegt.** Alleen de README is bijgewerkt.
 
 > **Voor een volgende AI:** lees eerst §8 (werkwijze, regels, technische notities en logboek). Doe geen nieuwe totaalanalyse; §1 t/m §7 beschrijven de situatie *vóór* stap 2 en blijven als achtergrond staan.
+
+## 0b. STAP 2 — OPEN TO-DO (nog niets hiervan is uitgevoerd of goedgekeurd)
+
+> Stap 2 is door de opdrachtgever niet goedgekeurd: de gevraagde wijzigingen zijn niet in de site te zien. Begin pas aan de code als de opdrachtgever dat zegt. De eerdere vermelding "stap 2 klaar" is verwijderd.
+
+- [ ] **Beter CV:** `cv.html` herontwerpen en uitbreiden (duidelijker indeling, meer inhoud uit de oude site: opleiding, stages/banen, certificaat, talen, vaardigheden). Niets verzinnen; controle van data zie F6 in §4b.
+- [ ] **Hero-knop op Home:** de knop "Bekijk mijn verslagen" vervangen door een knop **"CV"** die naar `cv.html` linkt. De tekst "Bekijk mijn verslagen" mag er dan niet meer staan (op Home).
+- [ ] **QOL-verbeteringen (quality of life)** toevoegen, bijv. skip-link, "terug naar boven", betere terug-knop in verslagen, duidelijkere actieve staat, breadcrumbs in verslagen, zoekfunctie. Voorstel aan opdrachtgever voorleggen als er twijfel is.
+- [ ] **Alle foto's van de oude site** toevoegen aan Fotografie (nu 8 van 21; zie §4 punt 5 voor de ontbrekende foto's). Bronmap: branch `Old-website-Build`.
+- [ ] **Werkplaats en Verslagen samenvoegen tot één pagina (één tab/HTML-bestand)** met eigen URL; zijbalk bijwerken in alle pagina's (nu 2 aparte items), oude URL's laten doorverwijzen of links aanpassen.
+- [ ] **Veel meer informatie van de oude site overnemen** (Over, CV, Ervaring, Projecten/NumCals, Werkplaats-vaardigheden, enz.). Alleen overnemen wat de oude site echt zegt; niets verzinnen. Bronnen: branch `Old-website-Build`.
+- [ ] Na elke wijziging: testen (desktop, tablet, mobiel, licht/donker), README bijwerken, rapporteren en wachten op akkoord.
 
 ## 0. Afspraken
 
@@ -144,7 +156,7 @@ Verder ziet het er netjes uit; de verslagviewer werkt goed met swipe en pinch.
 6. `robots.txt`, geldige absolute sitemap, canonical, Open Graph, unieke titels/descriptions, 404-pagina.
 
 **Stap 4 — Navigatie en responsive**
-7. ~~Tablet/mobiel aparte navigatie~~ **Vervallen door nieuwe afspraak (zie §8):** de zijbalk is overal de enige navigatie. *(Uitgevoerd in stap 2.)*
+7. ~~Tablet/mobiel aparte navigatie~~ **Vervallen door nieuwe afspraak (zie §8):** de zijbalk is overal de enige navigatie. *(Alleen in code aanwezig; stap 2 is niet goedgekeurd, zie §0b.)*
 8. Skip-link, duidelijke actieve staat, breadcrumb in verslagen, terugknop naar overzicht.
 
 **Stap 5 — Inhoud herstellen**
@@ -182,7 +194,7 @@ Verder ziet het er netjes uit; de verslagviewer werkt goed met swipe en pinch.
 - [x] Pagina's, navigatie, vormgeving, verslagen en persoonlijke info geïnventariseerd
 - [x] Desktop-, tablet- en mobielcontrole uitgevoerd (screenshots + metingen)
 - [x] `ToDoWeb/README.md` aangemaakt
-- [x] Stap 2 (ontwerp en navigatie) — zie §8.3
+- [ ] Stap 2 — OPEN, zie §0b (niet afgerond)
 - [ ] Antwoorden op §6
 - [ ] Stap 3 en verder — wachten op akkoord en stappenlijst
 
@@ -198,9 +210,9 @@ Verder ziet het er netjes uit; de verslagviewer werkt goed met swipe en pinch.
 4. Bestaande functionaliteit en informatie behouden. **Geen** persoonlijke info, ervaring, kwalificaties of projectdetails verzinnen.
 5. Na elk bericht een zip van de map `clfl-website` (inclusief `ToDoWeb/`) aanleveren.
 6. `ToDoWeb/` staat bewust in `clfl-website/` zodat één map genoeg is bij een AI-wissel. **Niet uploaden naar de live server** (bevat interne bevindingen).
-7. Staptelling: stap 1 = inventarisatie, stap 2 = ontwerp en navigatie (klaar). De opdrachtgever noemde zes stappen maar de lijst voor stap 3 t/m 6 is nog **niet aangeleverd**; de voorlopige indeling in §5 geldt tot die er is.
+7. Staptelling: stap 1 = inventarisatie, stap 2 = ontwerp, navigatie en inhoud, **open** (zie §0b). De opdrachtgever noemde zes stappen maar de lijst voor stap 3 t/m 6 is nog **niet aangeleverd**; de voorlopige indeling in §5 geldt tot die er is.
 
-### 8.2 Technische notities (stand na stap 2)
+### 8.2 Technische notities (huidige stand van de code; niet goedgekeurd door de opdrachtgever)
 **Bestanden:** `assets/style.css` (secties 1 tokens · 2 basis · 3 sidebar · 4 onderdelen · 5 pagina's · 6 viewer · 7 responsive), `assets/app.js` (thema, zijbalk, instellingen, lightbox, tabs, reveal), `assets/viewer.js` (ongewijzigd).
 
 **Zijbalk-markup** staat nog in alle 13 pagina's (zelfde blok: `.topbar`, `.scrim`, `aside#rail`). Wijzig je het menu, pas het dan in alle pagina's aan (fundament-stap kan dit centraliseren). Actieve pagina = `aria-current=page` op `a.l`; verslagpagina's markeren "Verslagen".
@@ -217,25 +229,12 @@ Verder ziet het er netjes uit; de verslagviewer werkt goed met swipe en pinch.
 
 ### 8.3 Logboek
 
-**Stap 2 — Ontwerp en navigatie (klaar, 14-12-2026)**
-- Nieuwe zijbalk (merk + inklapknop, menu, instellingen), geanimeerd in-/uitklappen, onthoudt keuze.
-- Kleine schermen: dezelfde zijbalk als lade via menu-icoon; geen onderbalk meer.
-- Automatisch licht/donker op basis van apparaat, live reagerend; handmatig overschrijfbaar.
-- Stijlblad herschreven met tokens; consistente knoppen/kaarten/tabs/formulieren, subtiele hover- en scroll-animaties, betere spacing, typografie en gecentreerde inhoudskolom.
-- Verslagviewer past in de nieuwe lay-out; werkbalk op mobiel op één rij (horizontaal scrollbaar).
-- Alle 13 pagina's bijgewerkt (zijbalk, `data-theme=auto`, `theme-color`).
-- **Getest (Chromium/Playwright, geen horizontaal scrollen, geen consolefouten):** iPhone 390×844, Android 412×915, iPad 820×1180 en 1180×820, Android-tablet 800×1280, laptop 1366×768, desktop 1920×1080; in-/uitklappen en onthouden na herladen; lade openen/sluiten (knop, Esc, scrim, link); instellingen openen/sluiten; auto-thema volgt OS live (licht↔donker), handmatig overschrijven, eerste bezoek met donker OS; scroll-animaties laten niets verborgen; `prefers-reduced-motion`.
-- **Niet getest:** echte iOS Safari/Android Chrome-toestellen (alleen emulatie).
-- **Bewust niet aangepast (hoort bij latere stappen):** inhoud, omslagen met persoonsgegevens (F1–F4), contactformulier, SEO, ontbrekende pagina's, foto's.
-- Bekend: de zijbalk-markup staat nog 13× gekopieerd; in de verslagviewer staan twee "<"-knoppen (terug naar overzicht en vorige pagina) — kan bij een volgende stap duidelijker.
+**Stap 2 — NIET afgerond.** De opdrachtgever meldde dat de gevraagde wijzigingen (zie §0b) niet in de site staan. Eerdere logboekregels die stap 2 als klaar beschreven zijn verwijderd.
 
+Feitelijke stand van de code (zonder goedkeuring): zijbalk met in-/uitklapknop en instellingen, lade op kleine schermen, automatisch licht/donker, herschreven `style.css`. Op Home is de hero compacter gemaakt en zijn de twee knoppen in `<div class="btns">` gezet. De punten uit §0b zijn **niet** gedaan. Deze code is getest in Chromium-emulatie (geen horizontaal scrollen, geen consolefouten), niet op echte toestellen.
 
-**Stap 2 — herijking (14-12-2026, na verhuizen naar GitHub)**
-De opdrachtgever stuurde de ontwerp-/navigatieopdracht opnieuw. Alles uit de opdracht bleek al aanwezig (zijbalk met in-/uitklapknop en instellingen-icoon, animatie, vast bij scrollen, lade op kleine schermen, auto licht/donker, aparte pagina's). Daarom alleen getest en twee ontwerppunten verbeterd:
-- Home: hero had `min-height:70vh` (grote lege band boven/onder). Nu `min-height:0` met kleine `padding-block`, zodat de verslagkaarten eerder in beeld komen (`.hero` in `style.css`).
-- Home: twee knoppen stonden direct onder elkaar zonder tussenruimte op mobiel; nu in `<div class="btns">` (flex, gap .75rem). Nieuwe klasse `.btns` in sectie 4 van `style.css`.
-- **Getest (Chromium/Playwright):** 13 pagina's × 7 viewports (iPhone 390, Android 412, iPad 820 en 1180 liggend, Android-tablet 800, laptop 1366, desktop 1920) × licht en donker: geen horizontaal scrollen, geen console-/laadfouten, geen aanraakdoelen < 40 px, zijbalk aanwezig, geen onderbalk. Interactie: inklappen 264→72 px, keuze onthouden na herladen, uitklappen, zijbalk blijft vast bij scrollen, instellingen-pop-over, thema volgt OS live (licht↔donker), lade openen/Esc/link, scroll-animaties tonen alles.
-- **Niet getest:** echte iOS/Android-toestellen.
-- Opmerking: `<main>` heeft `min-height:100vh`, daardoor staat de footer op korte pagina's onderaan het scherm; bewust gelaten.
+Bekend: de zijbalk-markup staat nog 13× gekopieerd; in de verslagviewer staan twee "<"-knoppen.
 
-**Volgende: stap 3 — wacht op akkoord en op de stappenlijst van de opdrachtgever.**
+**Repo:** GitHub `Tenqo/Website-` (privé). `main` = huidige build, `Old-website-Build` = oude site. De root-`README.md` bevat een kopie van dit bestand: werk beide bij.
+
+**Volgende: stap 2 afmaken (§0b) zodra de opdrachtgever dat zegt. Stap 3 en verder wachten op akkoord en op de stappenlijst.**

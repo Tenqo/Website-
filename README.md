@@ -11,7 +11,7 @@ The full project log from `ToDoWeb/README.md` is included below (the original fi
 
 # ToDoWeb — CLFL website: inventarisatie en verbeterplan
 
-Status: **stap 1 (inventarisatie + plan) en stap 2 (ontwerp + navigatie) afgerond** · laatst bijgewerkt: 14-12-2026
+Status: **stap 1 (inventarisatie + plan) en stap 2 (ontwerp + navigatie, incl. herijking) afgerond** · laatst bijgewerkt: 14-12-2026
 Wacht op akkoord van de opdrachtgever voor stap 3.
 
 > **Voor een volgende AI:** lees eerst §8 (werkwijze, regels, technische notities en logboek). Doe geen nieuwe totaalanalyse; §1 t/m §7 beschrijven de situatie *vóór* stap 2 en blijven als achtergrond staan.
@@ -189,6 +189,8 @@ Verder ziet het er netjes uit; de verslagviewer werkt goed met swipe en pinch.
 
 ## 8. Werkwijze, regels en logboek
 
+> Repo: GitHub `Tenqo/Website-` (privé). Branch `main` = huidige build; branch `Old-website-Build` = oude site ter referentie. De root-`README.md` bevat een kopie van dit bestand: werk beide bij.
+
 ### 8.1 Afspraken van de opdrachtgever (gelden voor alle stappen)
 1. Elke stap: eerst deze README lezen, **geen** nieuwe totaalanalyse, alleen de huidige stap doen, testen, README bijwerken, kort rapporteren en **wachten op akkoord**.
 2. **Alleen de zijbalk is navigatie, op elk apparaat.** Nooit een onderbalk of ander mobiel menu. Op kleine schermen mag dezelfde zijbalk inklappen of via een menu-icoon openen; zelfde structuur.
@@ -226,5 +228,14 @@ Verder ziet het er netjes uit; de verslagviewer werkt goed met swipe en pinch.
 - **Niet getest:** echte iOS Safari/Android Chrome-toestellen (alleen emulatie).
 - **Bewust niet aangepast (hoort bij latere stappen):** inhoud, omslagen met persoonsgegevens (F1–F4), contactformulier, SEO, ontbrekende pagina's, foto's.
 - Bekend: de zijbalk-markup staat nog 13× gekopieerd; in de verslagviewer staan twee "<"-knoppen (terug naar overzicht en vorige pagina) — kan bij een volgende stap duidelijker.
+
+
+**Stap 2 — herijking (14-12-2026, na verhuizen naar GitHub)**
+De opdrachtgever stuurde de ontwerp-/navigatieopdracht opnieuw. Alles uit de opdracht bleek al aanwezig (zijbalk met in-/uitklapknop en instellingen-icoon, animatie, vast bij scrollen, lade op kleine schermen, auto licht/donker, aparte pagina's). Daarom alleen getest en twee ontwerppunten verbeterd:
+- Home: hero had `min-height:70vh` (grote lege band boven/onder). Nu `min-height:0` met kleine `padding-block`, zodat de verslagkaarten eerder in beeld komen (`.hero` in `style.css`).
+- Home: twee knoppen stonden direct onder elkaar zonder tussenruimte op mobiel; nu in `<div class="btns">` (flex, gap .75rem). Nieuwe klasse `.btns` in sectie 4 van `style.css`.
+- **Getest (Chromium/Playwright):** 13 pagina's × 7 viewports (iPhone 390, Android 412, iPad 820 en 1180 liggend, Android-tablet 800, laptop 1366, desktop 1920) × licht en donker: geen horizontaal scrollen, geen console-/laadfouten, geen aanraakdoelen < 40 px, zijbalk aanwezig, geen onderbalk. Interactie: inklappen 264→72 px, keuze onthouden na herladen, uitklappen, zijbalk blijft vast bij scrollen, instellingen-pop-over, thema volgt OS live (licht↔donker), lade openen/Esc/link, scroll-animaties tonen alles.
+- **Niet getest:** echte iOS/Android-toestellen.
+- Opmerking: `<main>` heeft `min-height:100vh`, daardoor staat de footer op korte pagina's onderaan het scherm; bewust gelaten.
 
 **Volgende: stap 3 — wacht op akkoord en op de stappenlijst van de opdrachtgever.**

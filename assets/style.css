@@ -84,7 +84,7 @@ a.card:active{transform:translateY(-1px)}
 .card.v{padding:0;overflow:hidden}.card.v img{aspect-ratio:3/4;object-fit:cover;object-position:top;width:100%;background:#fff;border-bottom:1px solid var(--line);transition:transform .5s var(--ease)}.card.v:hover img{transform:scale(1.03)}.card.v>div{padding:1rem 1.2rem}.card.v p{margin:0;color:var(--mute);font-size:.9rem}
 .card.v{isolation:isolate}
 .chip{background:var(--acc2);color:var(--ink);padding:.35rem .85rem;border-radius:99px;font-size:.9rem}
-.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.5rem 0}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.5rem 0}.btns{display:flex;flex-wrap:wrap;gap:.75rem}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:1.2rem}
 .tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}.tabs button{font:inherit;min-height:44px;padding:.5rem 1.1rem;border-radius:99px;border:1px solid var(--line);background:var(--surf);color:var(--ink);cursor:pointer;transition:.2s}.tabs button:hover{border-color:var(--acc);background:var(--acc2)}.tabs button[aria-selected=true]{background:var(--acc);color:var(--on);border-color:var(--acc)}
 form{display:grid;gap:1rem;max-width:560px}
@@ -104,7 +104,7 @@ label{font-weight:600;display:grid;gap:.3rem}.hp{position:absolute;left:-9999px}
 main{margin-left:var(--rail);padding:calc(var(--top) + var(--pad)) var(--pad) var(--pad);min-height:100vh;transition:margin-left var(--t) var(--ease)}
 main>section{max-width:var(--maxw);margin-inline:auto;margin-bottom:clamp(2.5rem,6vw,5rem)}
 footer{margin-left:var(--rail);padding:2rem max(var(--pad),calc((100vw - var(--rail) - var(--maxw))/2)) calc(3rem + env(safe-area-inset-bottom));color:var(--mute);border-top:1px solid var(--line);transition:margin-left var(--t) var(--ease)}
-.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:2.5rem;align-items:center;min-height:70vh}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:2.5rem;align-items:center;min-height:0;padding-block:clamp(.5rem,4vh,3rem)}
 .term{background:#0b1a14;color:#d4f5e3;border-radius:var(--r);box-shadow:var(--sh);font:.95rem/1.7 ui-monospace,Consolas,monospace;overflow:hidden}.term .bar{background:#17302a;padding:.6rem 1rem;display:flex;gap:.4rem}.term .bar i{width:11px;height:11px;border-radius:50%;background:#5b6b92}.term pre{margin:0;padding:1.2rem 1.4rem;white-space:pre-wrap;overflow-wrap:anywhere}.term b{color:#6ee7b7}.cur{animation:bl 1s steps(1) infinite}@keyframes bl{50%{opacity:0}}
 
 /* 6. VERSLAGVIEWER ----------------------------------------------------- */

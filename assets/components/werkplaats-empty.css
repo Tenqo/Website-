@@ -1,0 +1,157 @@
+.werkplaats-empty {
+  position: relative;
+  isolation: isolate;
+  min-height: max(430px, calc(100svh - 190px));
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 46%, rgba(87, 155, 74, .2), transparent 38%),
+    radial-gradient(ellipse at 4% 100%, rgba(166, 255, 112, .11), transparent 40%),
+    linear-gradient(145deg, #1d3625, #122219 62%, #1a3021);
+}
+
+.werkplaats-empty-art {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.werkplaats-empty-orbit,
+.werkplaats-empty-glow,
+.werkplaats-empty-line,
+.werkplaats-empty-bubble {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+}
+
+.werkplaats-empty-orbit {
+  aspect-ratio: 1;
+  border: 1px solid rgba(186, 255, 139, .2);
+  border-radius: 50%;
+}
+
+.werkplaats-empty-orbit-one {
+  top: -34%;
+  left: 8%;
+  width: min(58vw, 660px);
+  box-shadow:
+    0 0 0 28px rgba(166, 255, 112, .025),
+    0 0 0 72px rgba(166, 255, 112, .018),
+    0 0 0 130px rgba(166, 255, 112, .012);
+}
+
+.werkplaats-empty-orbit-two {
+  right: -14%;
+  bottom: -62%;
+  width: min(73vw, 810px);
+  border-color: rgba(166, 255, 112, .14);
+  box-shadow: 0 0 0 46px rgba(166, 255, 112, .018);
+}
+
+.werkplaats-empty-glow {
+  top: 28%;
+  left: 42%;
+  width: min(19vw, 230px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(166, 255, 112, .22), rgba(92, 161, 76, .08) 43%, transparent 72%);
+  filter: blur(2px);
+}
+
+.werkplaats-empty-line {
+  top: 58%;
+  left: 18%;
+  width: 70%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(166, 255, 112, .32), rgba(203, 255, 164, .15), transparent);
+  transform: rotate(-12deg);
+}
+
+.werkplaats-empty-bubble {
+  aspect-ratio: 1;
+  border: 1px solid rgba(192, 255, 158, .45);
+  border-radius: 50%;
+  background: rgba(166, 255, 112, .08);
+  box-shadow: 0 0 28px rgba(166, 255, 112, .1);
+}
+
+.werkplaats-empty-bubble-one {
+  top: 23%;
+  left: 28%;
+  width: 16px;
+}
+
+.werkplaats-empty-bubble-two {
+  top: 66%;
+  left: 67%;
+  width: 30px;
+}
+
+.werkplaats-empty-bubble-three {
+  top: 37%;
+  right: 18%;
+  width: 9px;
+  background: rgba(196, 255, 112, .48);
+  box-shadow: 0 0 18px rgba(166, 255, 112, .42);
+}
+
+.werkplaats-empty-bubble-four {
+  bottom: 17%;
+  left: 13%;
+  width: 7px;
+  background: rgba(196, 255, 112, .32);
+}
+
+html[data-theme="light"] .werkplaats-empty {
+  background:
+    radial-gradient(ellipse at 50% 46%, rgba(76, 126, 62, .15), transparent 38%),
+    radial-gradient(ellipse at 4% 100%, rgba(93, 154, 75, .12), transparent 40%),
+    linear-gradient(145deg, #edf3e6, #dce8d7 62%, #e8f0df);
+}
+
+html[data-theme="light"] .werkplaats-empty-orbit {
+  border-color: rgba(59, 104, 49, .24);
+}
+
+html[data-theme="light"] .werkplaats-empty-bubble {
+  border-color: rgba(59, 104, 49, .38);
+  background: rgba(76, 126, 62, .1);
+}
+
+@media (max-width: 760px) {
+  .werkplaats-empty {
+    min-height: max(420px, calc(100svh - 220px));
+  }
+
+  .werkplaats-empty-orbit-one {
+    top: -15%;
+    left: -28%;
+    width: 88vw;
+  }
+
+  .werkplaats-empty-orbit-two {
+    right: -45%;
+    bottom: -37%;
+    width: 120vw;
+  }
+
+  .werkplaats-empty-glow {
+    top: 38%;
+    left: 29%;
+    width: 42vw;
+  }
+
+  .werkplaats-empty-line {
+    left: 5%;
+    width: 90%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .werkplaats-empty-art *,
+  .werkplaats-empty-art::before,
+  .werkplaats-empty-art::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

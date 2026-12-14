@@ -1,0 +1,812 @@
+.werkplaats-portfolio {
+  margin-top: 40px;
+}
+
+.workplaats-hero {
+  display: block;
+  padding-top: clamp(28px, 5vw, 52px);
+  padding-bottom: clamp(24px, 4vw, 42px);
+}
+
+.workplaats-hero h1 {
+  margin: 8px 0 12px;
+  font-size: clamp(2.15rem, 4.5vw, 4rem);
+  line-height: 1.05;
+}
+
+.workplaats-hero .intro {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.workplaats-hero + .section {
+  padding-top: 32px;
+}
+
+.werkplaats-portfolio-intro {
+  max-width: 720px;
+  margin: 0 0 18px;
+  color: var(--muted);
+}
+
+.werkplaats-showcase {
+  margin: 42px 0;
+}
+
+.werkplaats-showcase > h2 {
+  margin: 5px 0 10px;
+}
+
+.werkplaats-page-links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 28px 0;
+}
+
+.werkplaats-demo-grid,
+.werkplaats-resource-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.werkplaats-page-card,
+.werkplaats-demo-card,
+.werkplaats-resource-card {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid rgba(166, 255, 112, .18);
+  border-radius: 16px;
+  background: rgba(15, 27, 19, .48);
+}
+
+.werkplaats-page-card h3,
+.werkplaats-demo-card h3,
+.werkplaats-resource-card h3 {
+  margin: 5px 0 9px;
+  color: var(--ink);
+  font-size: 1.08rem;
+  line-height: 1.35;
+}
+
+.werkplaats-page-card p,
+.werkplaats-demo-card p,
+.werkplaats-resource-card p {
+  margin: 0 0 14px;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.werkplaats-page-card a,
+.werkplaats-resource-card a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  color: var(--green);
+  font-weight: 700;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.werkplaats-page-card a:focus-visible,
+.werkplaats-demo > summary:focus-visible,
+.werkplaats-load-more-button:focus-visible,
+.werkplaats-resource-card a:focus-visible,
+.werkplaats-page-navigation a:focus-visible,
+.werkplaats-license-note a:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.werkplaats-license-note {
+  margin: 18px 0 0;
+  padding: 14px 16px;
+  border-left: 3px solid var(--green);
+  border-radius: 0 12px 12px 0;
+  background: rgba(166, 255, 112, .07);
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.werkplaats-selftry-panel {
+  margin: 42px 0;
+  padding: clamp(22px, 4vw, 42px);
+  border: 1px solid rgba(166, 255, 112, .28);
+  border-radius: 24px;
+  background:
+    radial-gradient(ellipse at 92% 5%, rgba(166, 255, 112, .12), transparent 38%),
+    linear-gradient(145deg, rgba(28, 48, 34, .94), rgba(15, 27, 19, .94));
+  box-shadow: 0 22px 60px rgba(0, 0, 0, .22);
+}
+
+.werkplaats-selftry-panel > h2 {
+  margin: 4px 0 10px;
+}
+
+.werkplaats-selftry-warning {
+  margin: 20px 0 0;
+  padding: 14px 16px;
+  border: 1px solid rgba(255, 210, 115, .38);
+  border-radius: 14px;
+  background: rgba(255, 193, 71, .08);
+  color: var(--ink);
+  line-height: 1.65;
+}
+
+.werkplaats-demo-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.werkplaats-demo-card[hidden] {
+  display: none !important;
+}
+
+.werkplaats-demo-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.werkplaats-demo-card > p {
+  flex: 1 1 auto;
+}
+
+.werkplaats-demo {
+  margin-top: 8px;
+  border-top: 1px solid rgba(195, 208, 197, .16);
+}
+
+.werkplaats-demo > summary {
+  padding: 11px 0 4px;
+  color: var(--green);
+  font-weight: 750;
+  cursor: pointer;
+  list-style: none;
+}
+
+.werkplaats-demo > summary::-webkit-details-marker {
+  display: none;
+}
+
+.werkplaats-demo > summary::after {
+  content: "  +";
+}
+
+.werkplaats-demo[open] > summary::after {
+  content: "  −";
+}
+
+.werkplaats-demo-content {
+  padding-top: 8px;
+  color: var(--muted);
+  font-size: .9rem;
+  line-height: 1.6;
+}
+
+.werkplaats-demo-content ol {
+  display: grid;
+  gap: 6px;
+  margin: 0 0 12px;
+  padding-left: 1.25rem;
+}
+
+.werkplaats-demo-content p {
+  margin: 0 0 10px;
+}
+
+.werkplaats-demo-content code {
+  padding: 2px 5px;
+  border-radius: 5px;
+  background: rgba(166, 255, 112, .1);
+  color: var(--ink);
+  font-size: .9em;
+}
+
+.werkplaats-demo-content pre {
+  max-width: 100%;
+  margin: 10px 0;
+  padding: 10px 12px;
+  overflow-x: auto;
+  border: 1px solid rgba(195, 208, 197, .16);
+  border-radius: 10px;
+  background: rgba(0, 0, 0, .18);
+}
+
+.werkplaats-demo-content pre code {
+  padding: 0;
+  background: transparent;
+}
+
+.werkplaats-load-more,
+.werkplaats-demo-contact,
+.werkplaats-page-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 22px;
+}
+
+.werkplaats-load-more {
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.werkplaats-load-more-button {
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 1px solid rgba(166, 255, 112, .4);
+  border-radius: 999px;
+  background: rgba(166, 255, 112, .12);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.werkplaats-load-more-button:hover {
+  border-color: var(--green);
+  background: rgba(166, 255, 112, .2);
+}
+
+.werkplaats-load-status {
+  flex-basis: 100%;
+  min-height: 1.3em;
+  margin: 0;
+  color: var(--muted);
+  text-align: center;
+  font-size: .84rem;
+}
+
+.werkplaats-demo-contact {
+  padding-top: 18px;
+  border-top: 1px solid rgba(195, 208, 197, .16);
+}
+
+.werkplaats-demo-contact p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.place-card-subtitle {
+  margin: 16px 0 8px;
+  color: var(--ink);
+  font-size: 1rem;
+}
+
+.place-learning-list {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding-left: 1.1rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.werkplaats-page-navigation {
+  margin: 34px auto;
+}
+
+.werkplaats-license-note strong {
+  color: var(--ink);
+}
+
+.werkplaats-license-note p {
+  margin: 8px 0 0;
+}
+
+.werkplaats-license-note a {
+  color: var(--green);
+  font-weight: 700;
+}
+
+.werkplaats-portfolio-list {
+  display: grid;
+  gap: 12px;
+}
+
+.portfolio-module,
+.portfolio-task {
+  min-width: 0;
+  border: 1px solid rgba(166, 255, 112, .2);
+  border-radius: 16px;
+  background: rgba(15, 27, 19, .48);
+}
+
+.portfolio-module > summary,
+.portfolio-task > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 18px;
+  color: var(--ink);
+  font-weight: 750;
+  line-height: 1.45;
+  cursor: pointer;
+  list-style: none;
+}
+
+.portfolio-module > summary::-webkit-details-marker,
+.portfolio-task > summary::-webkit-details-marker {
+  display: none;
+}
+
+.portfolio-module > summary::after,
+.portfolio-task > summary::after {
+  flex: 0 0 auto;
+  color: var(--green);
+  content: "+";
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+.portfolio-module[open] > summary::after,
+.portfolio-task[open] > summary::after {
+  content: "−";
+}
+
+.portfolio-module > summary:focus-visible,
+.portfolio-task > summary:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+.portfolio-module[open] > summary {
+  border-bottom: 1px solid rgba(166, 255, 112, .14);
+}
+
+.portfolio-module-body {
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+}
+
+.portfolio-task {
+  border-color: rgba(195, 208, 197, .13);
+  background: rgba(237, 245, 237, .025);
+}
+
+.portfolio-task > summary {
+  padding: 13px 15px;
+  font-size: .94rem;
+}
+
+.portfolio-task[open] > summary {
+  border-bottom: 1px solid rgba(195, 208, 197, .1);
+}
+
+.portfolio-task-body {
+  padding: 14px 16px 17px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.portfolio-task-body > :first-child,
+.portfolio-module-body > :first-child {
+  margin-top: 0;
+}
+
+.portfolio-task-body > :last-child,
+.portfolio-module-body > :last-child {
+  margin-bottom: 0;
+}
+
+.portfolio-task-body h3 {
+  margin: 20px 0 8px;
+  color: var(--ink);
+  font-size: 1.05rem;
+}
+
+.portfolio-task-body p,
+.portfolio-task-body li {
+  line-height: 1.7;
+}
+
+.portfolio-task-body p {
+  margin: 0 0 12px;
+}
+
+.portfolio-task-body ul {
+  display: grid;
+  gap: 7px;
+  margin: 8px 0 14px;
+  padding-left: 1.3rem;
+}
+
+.portfolio-table-wrap {
+  max-width: 100%;
+  margin: 14px 0;
+  overflow-x: auto;
+  border: 1px solid rgba(195, 208, 197, .14);
+  border-radius: 12px;
+}
+
+.portfolio-table {
+  width: 100%;
+  min-width: 520px;
+  border-collapse: collapse;
+  font-size: .9rem;
+}
+
+.portfolio-table th,
+.portfolio-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(195, 208, 197, .1);
+  text-align: left;
+  vertical-align: top;
+}
+
+.portfolio-table th {
+  color: var(--ink);
+  background: rgba(166, 255, 112, .08);
+  font-weight: 750;
+}
+
+.portfolio-table tr:last-child > * {
+  border-bottom: 0;
+}
+
+html[data-theme="light"] .portfolio-module,
+html[data-theme="light"] .portfolio-task {
+  border-color: rgba(53, 81, 57, .2);
+  background: rgba(255, 255, 255, .66);
+}
+
+html[data-theme="light"] .portfolio-module[open] > summary,
+html[data-theme="light"] .portfolio-task[open] > summary,
+html[data-theme="light"] .portfolio-table-wrap,
+html[data-theme="light"] .portfolio-table th,
+html[data-theme="light"] .portfolio-table td {
+  border-color: rgba(53, 81, 57, .14);
+}
+
+html[data-theme="light"] .portfolio-table th {
+  background: rgba(76, 115, 64, .1);
+}
+
+html[data-theme="light"] .werkplaats-page-card,
+html[data-theme="light"] .werkplaats-demo-card,
+html[data-theme="light"] .werkplaats-resource-card {
+  border-color: rgba(53, 81, 57, .2);
+  background: rgba(255, 255, 255, .72);
+}
+
+html[data-theme="light"] .werkplaats-page-card:hover {
+  background: rgba(76, 115, 64, .08);
+}
+
+html[data-theme="light"] .werkplaats-license-note {
+  background: rgba(76, 115, 64, .08);
+}
+
+html[data-theme="light"] .werkplaats-selftry-panel {
+  border-color: rgba(53, 81, 57, .25);
+  background:
+    radial-gradient(ellipse at 92% 5%, rgba(82, 124, 66, .12), transparent 38%),
+    linear-gradient(145deg, #f3f5eb, #e6eadc);
+  box-shadow: 0 18px 48px rgba(48, 61, 43, .14);
+}
+
+html[data-theme="light"] .werkplaats-demo {
+  border-color: rgba(53, 81, 57, .16);
+}
+
+html[data-theme="light"] .werkplaats-demo-content pre {
+  border-color: rgba(53, 81, 57, .18);
+  background: rgba(38, 53, 39, .06);
+}
+
+html[data-theme="light"] .werkplaats-selftry-warning {
+  border-color: rgba(132, 97, 34, .3);
+  background: rgba(255, 193, 71, .14);
+}
+
+@media (max-width: 600px) {
+  .werkplaats-page-links,
+  .werkplaats-demo-grid,
+  .werkplaats-resource-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .werkplaats-page-card,
+  .werkplaats-demo-card,
+  .werkplaats-resource-card {
+    padding: 16px;
+  }
+
+  .werkplaats-demo-contact,
+  .werkplaats-page-navigation {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .werkplaats-demo-contact .button,
+  .werkplaats-page-navigation .button {
+    width: 100%;
+    text-align: center;
+  }
+
+  .werkplaats-selftry-panel {
+    padding: 20px 16px;
+    border-radius: 18px;
+  }
+
+  .portfolio-module > summary {
+    padding: 14px;
+  }
+
+  .portfolio-module-body {
+    padding: 10px;
+  }
+
+  .portfolio-task-body {
+    padding: 12px;
+  }
+
+  .portfolio-table {
+    font-size: .84rem;
+  }
+}
+
+.report-bubble-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 22px;
+  margin: 34px 0;
+}
+
+.report-bubble-card {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgba(166, 255, 112, .27);
+  border-radius: 30px 30px 30px 12px;
+  background:
+    radial-gradient(circle at 100% 0, rgba(166, 255, 112, .13), transparent 38%),
+    linear-gradient(145deg, rgba(31, 54, 38, .94), rgba(13, 24, 17, .96));
+  box-shadow: 0 18px 42px rgba(0, 0, 0, .2), inset 0 1px 0 rgba(255, 255, 255, .08);
+  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+
+.report-bubble-card::before,
+.report-bubble-card::after {
+  position: absolute;
+  z-index: 0;
+  border: 1px solid rgba(166, 255, 112, .18);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+
+.report-bubble-card::before {
+  top: -34px;
+  right: -24px;
+  width: 108px;
+  height: 108px;
+}
+
+.report-bubble-card::after {
+  top: 35px;
+  right: 23px;
+  width: 18px;
+  height: 18px;
+  background: rgba(166, 255, 112, .12);
+  box-shadow: -25px 24px 0 -5px rgba(166, 255, 112, .18);
+}
+
+.report-bubble-card:hover,
+.report-bubble-card:focus-within {
+  transform: translateY(-6px);
+  border-color: rgba(166, 255, 112, .62);
+  box-shadow: 0 24px 54px rgba(0, 0, 0, .28), 0 0 28px rgba(166, 255, 112, .08);
+}
+
+.report-bubble-card:nth-child(3n + 2) {
+  transform: translateY(12px);
+}
+
+.report-bubble-card:nth-child(3n + 2):hover,
+.report-bubble-card:nth-child(3n + 2):focus-within {
+  transform: translateY(6px);
+}
+
+.report-bubble-link {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  min-height: 100%;
+  flex-direction: column;
+  padding: 14px 14px 18px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.report-bubble-image {
+  position: relative;
+  height: 172px;
+  margin: 0 0 16px;
+  overflow: hidden;
+  border: 1px solid rgba(225, 241, 220, .16);
+  border-radius: 22px 22px 22px 8px;
+  background: rgba(5, 10, 7, .56);
+}
+
+.report-bubble-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform .24s ease;
+}
+
+.report-bubble-card:hover .report-bubble-image img,
+.report-bubble-card:focus-within .report-bubble-image img {
+  transform: scale(1.035);
+}
+
+.report-bubble-label {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 5px 10px;
+  border: 1px solid rgba(240, 255, 231, .28);
+  border-radius: 999px;
+  background: rgba(14, 24, 17, .88);
+  color: #e8f0e7;
+  font-size: .68rem;
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.report-bubble-link > .eyebrow {
+  margin: 0 0 5px;
+  color: #b6e895;
+  font-size: .68rem;
+}
+
+.report-bubble-link h3 {
+  margin: 0 0 8px;
+  color: var(--ink);
+  font-size: 1.18rem;
+  line-height: 1.25;
+}
+
+.report-bubble-link p {
+  flex: 1 1 auto;
+  margin: 0 0 17px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.report-bubble-action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 42px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(195, 208, 197, .15);
+  color: #c4ff70;
+  font-weight: 800;
+}
+
+.report-bubble-action > span {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border: 1px solid rgba(196, 255, 112, .42);
+  border-radius: 50%;
+  background: rgba(196, 255, 112, .1);
+  color: #e2ffc0;
+  font-size: 1.08rem;
+  transition: transform .2s ease, background .2s ease;
+}
+
+.report-bubble-card:hover .report-bubble-action > span,
+.report-bubble-card:focus-within .report-bubble-action > span {
+  transform: translate(2px, -2px);
+  background: rgba(196, 255, 112, .2);
+}
+
+.werkplaats-demo-notice {
+  margin: 26px 0 0;
+  padding: 18px 20px;
+  border: 1px solid rgba(255, 103, 103, .34);
+  border-left: 5px solid #ff6b6b;
+  border-radius: 12px 22px 22px 12px;
+  background: rgba(255, 90, 90, .07);
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.werkplaats-demo-notice strong {
+  color: var(--ink);
+}
+
+.werkplaats-demo-notice p {
+  margin: 6px 0 0;
+}
+
+.werkplaats-demo-notice a {
+  color: #ff9a9a;
+  font-weight: 800;
+  text-underline-offset: 3px;
+}
+
+html[data-theme="light"] .report-bubble-card {
+  border-color: rgba(53, 81, 57, .22);
+  background:
+    radial-gradient(circle at 100% 0, rgba(76, 113, 60, .12), transparent 38%),
+    linear-gradient(145deg, #f8faef, #e6eddf);
+}
+
+html[data-theme="light"] .report-bubble-image {
+  border-color: rgba(53, 81, 57, .2);
+  background: #d7dfd1;
+}
+
+html[data-theme="light"] .report-bubble-label {
+  border-color: rgba(53, 81, 57, .2);
+  background: rgba(247, 250, 239, .94);
+  color: #27382b;
+}
+
+html[data-theme="light"] .report-bubble-action {
+  border-color: rgba(53, 81, 57, .18);
+  color: #4c713c;
+}
+
+html[data-theme="light"] .report-bubble-action > span {
+  border-color: rgba(76, 113, 60, .35);
+  background: rgba(76, 113, 60, .08);
+  color: #355139;
+}
+
+html[data-theme="light"] .werkplaats-demo-notice {
+  border-color: rgba(181, 64, 64, .25);
+  background: rgba(181, 64, 64, .06);
+}
+
+html[data-theme="light"] .werkplaats-demo-notice a {
+  color: #9e3434;
+}
+
+@media (max-width: 900px) {
+  .report-bubble-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .report-bubble-card:nth-child(3n + 2) {
+    transform: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .report-bubble-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .report-bubble-card:nth-child(3n + 2):hover,
+  .report-bubble-card:nth-child(3n + 2):focus-within {
+    transform: translateY(-6px);
+  }
+
+  .report-bubble-image {
+    height: 190px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .report-bubble-card,
+  .report-bubble-image img,
+  .report-bubble-action > span {
+    transition: none;
+  }
+}

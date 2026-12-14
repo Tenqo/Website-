@@ -1,0 +1,37 @@
+/* iPad: zoekveld boven, alle navigatielinks zichtbaar eronder. */
+@media (min-width:600px) and (max-width:1100px){
+ header.wrap.nav{position:sticky!important;top:0!important;z-index:1000!important;display:grid!important;grid-template-columns:max-content minmax(150px,1fr)!important;grid-template-areas:"brand search" "links links"!important;align-items:center!important;gap:8px 16px!important;height:auto!important;min-height:0!important;padding:12px 18px!important;overflow:visible!important;backdrop-filter:blur(16px)}
+ header.wrap.nav>.brand{grid-area:brand;min-width:0;white-space:nowrap}
+ header.wrap.nav>.site-search{grid-area:search;width:100%!important;min-width:0!important;max-width:none!important;flex:none!important}
+ header.wrap.nav>.nav-links{grid-area:links!important;position:relative!important;inset:auto!important;display:flex!important;visibility:visible!important;opacity:1!important;width:100%!important;min-width:0!important;max-width:none!important;margin:0!important;padding:8px 0 0!important;border-top:1px solid rgba(166,255,112,.13);overflow:visible!important;overflow-x:visible!important;white-space:normal!important;flex-wrap:wrap!important;justify-content:flex-start!important;gap:4px 10px!important;font-size:.86rem!important}
+ header.wrap.nav>.nav-links a{display:inline-flex!important;flex:none!important;padding:7px 8px!important;white-space:nowrap!important}
+ header.wrap.nav>.mobile-home,header.wrap.nav>.menu{display:none!important}
+}
+/* Photography page: distinct asymmetrical layouts, with every image retained. */
+#fotografie-1 .photo-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:220px 170px!important;grid-template-areas:"tech1 tech1 tech2" "tech3 tech3 tech2"!important;grid-auto-flow:row!important;gap:14px!important}
+#fotografie-1 .photo-slot{grid-area:auto!important;min-width:0!important;min-height:0!important;height:100%!important}
+#fotografie-1 .photo-slot:nth-child(1){grid-area:tech1!important}#fotografie-1 .photo-slot:nth-child(2){grid-area:tech2!important}#fotografie-1 .photo-slot:nth-child(3){grid-area:tech3!important}
+.animal-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:250px 205px 220px!important;grid-template-areas:"featured featured monkey" "swimmer shore monkey" "stork nature nature"!important;grid-auto-flow:row!important;gap:14px!important}
+.animal-grid .photo-slot{grid-area:auto!important;min-width:0!important;min-height:0!important;height:100%!important}
+.animal-grid .photo-slot:nth-child(1){grid-area:featured!important}.animal-grid .photo-slot:nth-child(2){grid-area:monkey!important}.animal-grid .photo-slot:nth-child(3){grid-area:swimmer!important}.animal-grid .photo-slot:nth-child(4){grid-area:shore!important}.animal-grid .photo-slot:nth-child(5){grid-area:stork!important}.animal-grid .photo-slot:nth-child(6){grid-area:nature!important}
+.architecture-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:235px 190px 205px!important;grid-template-areas:"view apartments street" "view city street" "oldstreet oldstreet church"!important;grid-auto-flow:row!important;gap:14px!important}
+.architecture-grid .photo-slot{grid-area:auto!important;min-width:0!important;min-height:0!important;height:100%!important}
+.architecture-grid .photo-slot:nth-child(1){grid-area:view!important}.architecture-grid .photo-slot:nth-child(2){grid-area:apartments!important}.architecture-grid .photo-slot:nth-child(3){grid-area:street!important}.architecture-grid .photo-slot:nth-child(4){grid-area:city!important}.architecture-grid .photo-slot:nth-child(5){grid-area:oldstreet!important}.architecture-grid .photo-slot:nth-child(6){grid-area:church!important}
+.photo-preview{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.animal-grid .photo-slot:nth-child(1) .photo-preview{object-position:center 70%}
+/* iPad portret: twee kolommen met hoge en brede vakken. */
+@media (min-width:601px) and (max-width:900px){
+ #fotografie-1 .photo-grid,.animal-grid,.architecture-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+ #fotografie-1 .photo-grid{grid-template-rows:190px 145px!important;grid-template-areas:"tech1 tech1" "tech2 tech3"!important}
+ .animal-grid{grid-template-rows:175px 140px 140px 160px!important;grid-template-areas:"featured featured" "monkey swimmer" "monkey shore" "stork nature"!important}
+ .architecture-grid{grid-template-rows:165px 135px 140px 160px!important;grid-template-areas:"view apartments" "view street" "city street" "oldstreet church"!important}
+}
+/* Mobiel houdt de afwisselende vormen; alleen de vakken worden kleiner. */
+@media(max-width:600px){
+ #fotografie-1 .photo-grid,.animal-grid,.architecture-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ #fotografie-1 .photo-grid{grid-template-rows:150px 112px!important;grid-template-areas:"tech1 tech1" "tech2 tech3"!important}
+ .animal-grid{grid-template-rows:145px 105px 105px 125px!important;grid-template-areas:"featured featured" "monkey swimmer" "monkey shore" "stork nature"!important}
+ .architecture-grid{grid-template-rows:135px 100px 110px 125px!important;grid-template-areas:"view apartments" "view street" "city street" "oldstreet church"!important}
+ .photo-section .photo-slot{border-radius:13px}
+}
+@media(max-width:360px){#fotografie-1 .photo-grid,.animal-grid,.architecture-grid{gap:6px!important}.photo-preview{object-position:center}}

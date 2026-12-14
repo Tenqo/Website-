@@ -1,0 +1,142 @@
+/* Consistent footer with header color, comfortable spacing, and site links. */
+body footer.footer{display:flex!important;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;width:100%!important;max-width:none!important;margin:30px 0 0!important;padding:22px max(24px,calc((100% - 1040px)/2))!important;border-top:1px solid #314537;background:rgba(22,32,24,.94);color:var(--muted);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font-size:.82rem}
+.footer-meta{display:grid;gap:5px;min-width:0}
+body footer.footer .footer-copy{display:flex;align-items:center;gap:4px;margin:0!important;white-space:nowrap}
+.footer-protection{color:var(--muted);font-size:.76rem;line-height:1.45}
+.footer-links{display:flex;align-items:center;justify-content:flex-end;gap:8px 18px;flex-wrap:wrap}
+.footer-links a{color:var(--muted);font-weight:650;text-decoration:none;transition:color .18s ease}
+.footer-links a:hover,.footer-links a:focus-visible{color:var(--green)}
+@media(max-width:600px){body footer.footer{align-items:flex-start;flex-direction:column;gap:14px;padding:20px 18px!important}.footer-links{justify-content:flex-start;gap:9px 16px}}
+
+/* Center the hosting and protection note in the footer. */
+body footer.footer{display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:18px}
+.footer-meta{display:contents}
+body footer.footer .footer-copy{grid-column:1;grid-row:1}
+.footer-protection{grid-column:2;grid-row:1;justify-self:center;text-align:center;white-space:nowrap}
+.footer-links{grid-column:3;grid-row:1;justify-self:end}
+@media(max-width:760px){body footer.footer{grid-template-columns:1fr;justify-items:center;gap:12px}.footer-meta{display:contents}body footer.footer .footer-copy{grid-column:1;grid-row:1}.footer-protection{grid-column:1;grid-row:2;white-space:normal}.footer-links{grid-column:1;grid-row:3;justify-self:center;justify-content:center}}
+
+/* Keep provider credits legible without depending on external logo hosts. */
+.footer-providers{grid-column:2;grid-row:1;display:flex;align-items:center;justify-self:center;gap:9px}
+.footer-provider{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:6px 11px;border:1px solid rgba(139,189,115,.24);border-radius:999px;background:rgba(139,189,115,.07);color:var(--ink);font-size:.78rem;font-weight:700;text-decoration:none;white-space:nowrap;transition:background .18s ease,border-color .18s ease,transform .18s ease}
+.footer-provider:hover,.footer-provider:focus-visible{background:rgba(139,189,115,.16);border-color:rgba(166,255,112,.5);color:var(--ink);transform:translateY(-1px)}
+@media(max-width:760px){.footer-providers{grid-column:1;grid-row:2;justify-self:center;gap:6px}.footer-provider{gap:5px;padding:5px 8px;font-size:.73rem}.footer-links{grid-row:3!important}}
+
+/* Blend provider names and logos into the footer instead of separate pills. */
+.footer-provider-block{grid-column:2;grid-row:1;display:grid;justify-items:center;gap:5px}
+.footer-provider-caption{color:var(--muted);font-size:.72rem;line-height:1.35;text-align:center}
+.footer-providers{grid-column:auto;grid-row:auto;gap:22px}
+.footer-provider{min-height:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;transform:none;font-size:.78rem}
+.footer-provider:hover,.footer-provider:focus-visible{background:transparent;border:0;box-shadow:none;color:var(--green);transform:none}
+@media(max-width:760px){.footer-provider-block{grid-column:1;grid-row:2;justify-self:center;gap:6px}.footer-providers{grid-column:auto;grid-row:auto;gap:14px}.footer-provider{font-size:.73rem}.footer-links{grid-row:3!important}}
+
+/* Keep copyright attached to the footer's left edge as the layout grows. */
+body footer.footer{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important}
+body footer.footer .footer-copy{grid-column:1!important;grid-row:1!important;justify-self:start!important;align-self:center!important;text-align:left!important;margin-left:0!important}
+body footer.footer .footer-provider-block{grid-column:2!important;grid-row:1!important;justify-self:center!important}
+body footer.footer .footer-links{grid-column:3!important;grid-row:1!important;justify-self:end!important}
+@media(max-width:760px){body footer.footer .footer-copy{grid-column:1!important;grid-row:1!important;justify-self:start!important}body footer.footer .footer-provider-block{grid-column:1!important;grid-row:2!important;justify-self:center!important}body footer.footer .footer-links{grid-column:1!important;grid-row:3!important;justify-self:center!important}}
+
+/* Mobile footer alignment: center the content and keep the navigation balanced. */
+@media(max-width:760px){
+  body footer.footer{grid-template-columns:minmax(0,1fr)!important;justify-items:center;gap:5px;padding:8px 16px!important;}
+  body footer.footer .footer-copy{grid-column:1!important;grid-row:1!important;justify-self:center!important;text-align:center!important;font-size:.74rem;line-height:1.15;}
+  body footer.footer .footer-provider-block{grid-column:1!important;grid-row:2!important;justify-self:center!important;width:100%;gap:2px;}
+  body footer.footer .footer-provider-caption{font-size:.65rem;line-height:1.15;}
+  body footer.footer .footer-providers{display:flex;align-items:center;justify-content:center;justify-self:center;flex-wrap:nowrap;gap:8px;width:100%;}
+  body footer.footer .footer-provider{display:inline-flex;align-items:center;gap:4px;font-size:.66rem;white-space:nowrap;}
+  body footer.footer .footer-links{display:flex;flex-wrap:nowrap;align-items:center;justify-content:center!important;grid-column:1!important;grid-row:3!important;justify-self:center!important;width:100%;text-align:center;gap:0 clamp(12px,4vw,18px);line-height:1.1;}
+  body footer.footer .footer-links a{justify-self:auto;font-size:.72rem;white-space:nowrap;}
+}
+
+.footer-brand-icon {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  margin: 0 2px;
+  object-fit: contain;
+}
+
+body footer.footer {
+  min-height: 64px;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) !important;
+  justify-items: initial;
+  align-items: center;
+  gap: 16px;
+  margin: 18px 0 0 !important;
+  padding: 12px max(24px, calc((100% - 1040px) / 2)) !important;
+}
+
+body footer.footer .footer-copy {
+  grid-column: 1 !important;
+  grid-row: 1 !important;
+  justify-self: start !important;
+  text-align: left !important;
+  font-size: .76rem;
+}
+
+body footer.footer .footer-provider-block {
+  grid-column: 2 !important;
+  grid-row: 1 !important;
+  justify-self: center !important;
+  gap: 2px;
+}
+
+body footer.footer .footer-links {
+  grid-column: 3 !important;
+  grid-row: 1 !important;
+  justify-self: end !important;
+  justify-content: center !important;
+  gap: 8px 14px;
+  font-size: .76rem;
+}
+
+.footer-provider-caption {
+  font-size: .66rem;
+  line-height: 1.2;
+}
+
+.footer-providers {
+  gap: 14px;
+}
+
+.footer-provider {
+  font-size: .72rem;
+}
+
+.footer-brand-icon {
+  width: 20px;
+  height: 20px;
+  margin: 0 1px;
+}
+
+@media(max-width:760px) {
+  body footer.footer {
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr) !important;
+    justify-items: center;
+    gap: 4px;
+    margin: 12px 0 0 !important;
+    padding: 9px 16px !important;
+  }
+
+  body footer.footer .footer-copy {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    justify-self: center !important;
+    text-align: center !important;
+  }
+
+  body footer.footer .footer-provider-block {
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+  }
+
+  body footer.footer .footer-links {
+    grid-column: 1 !important;
+    grid-row: 3 !important;
+    justify-self: center !important;
+  }
+
+}
+

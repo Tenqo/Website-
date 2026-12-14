@@ -1,0 +1,82 @@
+/* Improve readability of the homepage headline without changing its wording. */
+main > .hero:not(.mini-hero) h1 {
+  font-size: clamp(3rem, 5.8vw, 5.4rem) !important;
+  line-height: 1.08 !important;
+  letter-spacing: -.04em !important;
+  max-width: 760px !important;
+}
+@media (max-width: 760px) {
+  main > .hero:not(.mini-hero) h1 {
+    font-size: clamp(2.4rem, 8vw, 3.4rem) !important;
+    line-height: 1.12 !important;
+    letter-spacing: -.035em !important;
+  }
+}
+
+
+/* Center the homepage computer illustration below the headline on narrow screens. */
+@media (max-width: 760px) {
+  main > .hero:not(.mini-hero) {
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-areas: "eyebrow" "title" "portrait" "intro" "actions" !important;
+    gap: 8px 0 !important;
+    padding: 28px 0 44px !important;
+  }
+  main > .hero:not(.mini-hero) > div:first-child { display: contents !important; }
+  main > .hero:not(.mini-hero) > div:first-child > .eyebrow {
+    grid-area: eyebrow !important;
+    text-align: left !important;
+  }
+  main > .hero:not(.mini-hero) > div:first-child > h1 {
+    grid-area: title !important;
+    margin: 8px 0 10px !important;
+    max-width: 100% !important;
+    text-align: left !important;
+    transform: translateX(10px) !important;
+    font-size: clamp(2.4rem, 8vw, 3.4rem) !important;
+    line-height: 1.12 !important;
+    letter-spacing: -.035em !important;
+  }
+  main > .hero:not(.mini-hero) > .portrait {
+    grid-area: portrait !important;
+    width: min(220px, 72%) !important;
+    height: 160px !important;
+    min-height: 160px !important;
+    margin: 0 auto 8px !important;
+    border-radius: 22px !important;
+  }
+  main > .hero:not(.mini-hero) > .portrait::before,
+  main > .hero:not(.mini-hero) > .portrait::after { display: none !important; }
+  main > .hero:not(.mini-hero) > .portrait .tech-art { width: min(88%, 180px) !important; }
+  main > .hero:not(.mini-hero) > div:first-child > .intro {
+    grid-area: intro !important;
+    max-width: none !important;
+  }
+  main > .hero:not(.mini-hero) > div:first-child > .actions {
+    grid-area: actions !important;
+    margin-top: 12px !important;
+  }
+}
+
+main > .hero#info,
+main > .hero#overmij,
+main > #info-content { scroll-margin-top: 90px; }
+
+header.wrap.nav > .brand { letter-spacing: .12em !important; }
+
+header.wrap.nav > .brand { font-size: 1.25rem !important; }
+@media (max-width: 900px) {
+  header.wrap.nav > .brand { font-size: 0 !important; }
+}
+
+  @media (prefers-reduced-motion: reduce) {
+    header.wrap.nav > .nav-links.open {
+      animation: none !important;
+    }
+    header.wrap.nav > .site-search,
+    header.wrap.nav > .site-search input {
+      scroll-behavior: auto !important;
+      transition: none !important;
+    }
+  }
+

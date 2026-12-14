@@ -1,0 +1,39 @@
+/* Certificate callout on the combined About page. */
+.about-certificate{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px 18px;margin:22px 0 34px;padding:18px 22px;border:1px solid rgba(139,189,115,.45);border-left:4px solid var(--green-soft,#8bbd73);border-radius:15px;background:linear-gradient(115deg,rgba(139,189,115,.12),rgba(29,41,32,.72))}
+.about-certificate h3{margin:4px 0 0;color:var(--ink);font-size:1.18rem}
+.about-certificate p{grid-column:1/-1;max-width:900px;margin:2px 0 0;color:var(--muted);line-height:1.65}
+.about-certificate-status{justify-self:end;padding:5px 10px;border:1px solid rgba(223,157,99,.55);border-radius:999px;color:#ffd0a5;font-size:.76rem;font-weight:750}
+.about-certificate-date{grid-column:1/-1;color:var(--muted);font-size:.84rem}
+@media(max-width:600px){.about-certificate{grid-template-columns:1fr;padding:17px}.about-certificate-status{justify-self:start}.about-certificate p,.about-certificate-date{grid-column:1}}
+
+/* Tighten the vertical gap between the Over mij title and its first section. */
+body:has(main > .hero#overmij) main > .hero#overmij{padding-bottom:34px!important}
+body:has(main > .hero#overmij) main > #over{padding-top:34px!important}
+.about-cert-provider{display:block;margin-top:3px;color:var(--muted);font-size:.85rem;font-weight:650}
+
+/* External site confirmation matching the Relim project link. */
+.external-confirm-backdrop{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:24px;background:rgba(5,12,8,.62);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}
+.external-confirm-backdrop[hidden]{display:none!important}
+.external-confirm-dialog{width:min(100%,460px);padding:32px;border:1px solid rgba(166,255,112,.32);border-radius:22px;background:rgba(22,39,28,.96);color:var(--ink);box-shadow:0 24px 80px rgba(0,0,0,.42),inset 0 1px 0 rgba(235,255,225,.08)}
+.external-confirm-dialog .eyebrow{margin:0 0 10px}
+.external-confirm-dialog h2{font-family:var(--serif);font-weight:500;letter-spacing:-.04em;line-height:1.05;font-size:2rem;margin:0 0 12px}
+.external-confirm-dialog p:not(.eyebrow){color:var(--muted);margin:0}
+.external-confirm-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:26px;flex-wrap:wrap}
+.external-confirm-actions button{font:inherit;font-weight:700;padding:11px 17px;border-radius:999px;border:1px solid rgba(166,255,112,.34);color:var(--ink);background:rgba(42,72,50,.56);cursor:pointer}
+.external-confirm-actions button:last-child{background:rgba(166,255,77,.78);color:#142012;border-color:rgba(220,255,180,.56)}
+.external-confirm-actions button:hover{filter:brightness(1.12)}
+.external-confirm-actions button:focus-visible{outline:2px solid #d9ffa1;outline-offset:3px}
+
+/* Group the personal story and skills in a clear, readable panel. */
+.extra-info-panel{margin-top:30px;padding:26px 30px;border:1px solid rgba(139,189,115,.34);border-left:4px solid var(--green-soft,#8bbd73);border-radius:18px;background:linear-gradient(120deg,rgba(139,189,115,.1),rgba(29,41,32,.78));box-shadow:0 14px 34px rgba(0,0,0,.12)}
+.extra-info-heading{margin-bottom:20px}
+.extra-info-heading h3{margin:5px 0 0;color:var(--ink);font-family:var(--serif);font-size:clamp(1.35rem,2.5vw,1.8rem);font-weight:500;letter-spacing:-.025em;line-height:1.2}
+.extra-info-panel .about-grid{display:block}
+.extra-info-panel .about-grid p{max-width:900px;margin:0 0 14px;color:var(--muted);font-size:1rem;line-height:1.75}
+.extra-info-panel .about-grid p:last-of-type{margin-bottom:0}
+.extra-info-panel .skills{margin-top:22px}
+@media(max-width:600px){.extra-info-panel{padding:20px;margin-top:22px}}
+
+.project-art.five{background:linear-gradient(135deg,#23443a,#172c25)}
+.project-art.six{background:linear-gradient(135deg,#2b493a,#192c23)}
+

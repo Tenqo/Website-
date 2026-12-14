@@ -1,0 +1,41 @@
+/* Use the site's dark green palette for browser scrollbars. */
+html{scrollbar-color:#718875 #111b14;scrollbar-width:thin}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-track{background:#111b14}
+::-webkit-scrollbar-thumb{background:#718875;border:3px solid #111b14;border-radius:999px}
+::-webkit-scrollbar-thumb:hover{background:#91aa94}
+::-webkit-scrollbar-corner{background:#111b14}
+
+/* Avoid repainting the page through multiple blurred, masked layers while scrolling. */
+header.wrap.nav {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background-color: #1d3022 !important;
+}
+#werk.section::before,
+#cv.home-cv-section::before,
+.home-about-work::before,
+.home-cv-section > .wrap::before {
+  mask-image: none !important;
+  -webkit-mask-image: none !important;
+}
+
+/* Keep scrolling and anchor navigation responsive across every page. */
+html {
+  scroll-behavior: auto !important;
+}
+main .project,
+main .place-card,
+main .info-card,
+main .search-result,
+main .contact,
+main .tag,
+main .button,
+main .home-about-cloud,
+main .home-certificate-card,
+main .home-cv-languages,
+main .hero-decoration {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+

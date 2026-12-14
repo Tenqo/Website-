@@ -1,1 +1,14 @@
-<?xml version="1.0"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>/index.html</loc></url><url><loc>/over.html</loc></url><url><loc>/cv.html</loc></url><url><loc>/werkplaats.html</loc></url><url><loc>/verslagen.html</loc></url><url><loc>/fotografie.html</loc></url><url><loc>/contact.html</loc></url></urlset>
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://clfl.nl/</loc></url>
+  <url><loc>https://clfl.nl/contact.html</loc></url>
+  <url><loc>https://clfl.nl/cv.html</loc></url>
+  <url><loc>https://clfl.nl/ervaring.html</loc></url>
+  <url><loc>https://clfl.nl/fotografie.html</loc></url>
+  <url><loc>https://clfl.nl/over.html</loc></url>
+  <url><loc>https://clfl.nl/projecten.html</loc></url>
+  <url><loc>https://clfl.nl/steam.html</loc></url>
+  <url><loc>https://clfl.nl/werkplaats.html</loc></url>
+  <url><loc>https://clfl.nl/werkplaats-vaardigheden.html</loc></url>
+  <url><loc>https://clfl.nl/werkplaats-zelf-proberen.html</loc></url>
+</urlset>

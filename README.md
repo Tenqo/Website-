@@ -1,8 +1,3 @@
-# CLFL website
+# CLFL website - old build
 
-Static multi-page website (Dutch).
-
-- `main` — current build (clfl-website test build 1)
-- `Old-website-Build` — previous website, kept for reference
-
-Project log and next steps for any AI/developer: `ToDoWeb/README.md`.
+The previous website (OldWebsiteClfl), kept for reference. The primary build is on `main`.

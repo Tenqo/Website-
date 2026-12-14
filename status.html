@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14271b"><script>(function(){var theme="dark";try{theme=localStorage.getItem("clflTheme")==="light"?"light":"dark"}catch(e){}document.documentElement.dataset.theme=theme;var meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=theme==="light"?"#dce4d3":"#151d17"}())</script>
+  <meta name="description" content="Bekijk de bereikbaarheid van CLFL-pagina's.">
+  <title>CLFL — Servicestatus</title>
+  <link rel="icon" type="image/png" sizes="768x768" href="assets/brand/clfl-icon.png?v=2">
+  <link rel="apple-touch-icon" sizes="768x768" href="assets/brand/clfl-icon.png?v=2">
+  <link rel="stylesheet" href="assets/shared/interior-pages-layout-dbbf136886.css">
+  <link rel="stylesheet" href="assets/shared/shared-style-2adabee08b.css">
+  <link rel="stylesheet" href="assets/shared/shared-style-c407cc9cd5.css">
+  <link rel="stylesheet" href="assets/components/header.css?v=9">
+  <link rel="stylesheet" href="assets/components/hero.css?v=1">
+  <link rel="stylesheet" href="assets/components/footer.css?v=9">
+  <link rel="stylesheet" href="assets/components/nav-preview.css?v=5">
+  <link rel="stylesheet" href="assets/responsive/desktop.css">
+  <link rel="stylesheet" href="assets/responsive/tablet.css">
+  <link rel="stylesheet" href="assets/responsive/mobile.css?v=14">
+  <script src="assets/shared/site-nav-preview.js?v=9" defer></script>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #edf5ed;
+      background: #14271b;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      padding: clamp(12px, 2.5vw, 28px);
+      background:
+        radial-gradient(ellipse at 12% 0%, rgba(52, 124, 72, .2), transparent 35%),
+        #14271b;
+    }
+
+    body.status-page {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    .page { width: min(100%, 780px); margin: 0 auto; }
+    main.page { flex: 1 0 auto; padding-bottom: 32px; }
+    body.status-page > footer.footer { flex-shrink: 0; margin-top: auto !important; }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: #a6ff4d;
+      font-size: .65rem;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    h1, h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; letter-spacing: -.04em; }
+    h1 { margin: 0; font-size: clamp(1.8rem, 5vw, 3rem); line-height: 1.05; }
+    h1 span { color: #a6ff4d; }
+    .intro { max-width: 620px; margin: 10px 0 0; color: #c3d0c5; font-size: .9rem; line-height: 1.5; }
+
+    .navigation-notice {
+      margin: 14px 0 0;
+      padding: 10px 12px;
+      border-left: 3px solid #e8d18b;
+      border-radius: 8px;
+      background: rgba(232, 209, 139, .08);
+      color: #e8d18b;
+      font-size: .9rem;
+      line-height: 1.45;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 24px 0 10px;
+    }
+
+    .section-heading h2 { margin: 0; font-size: clamp(1.9rem, 5vw, 2.35rem); }
+
+    .page-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .feature-list { margin-top: 10px; }
+
+    .status-guide {
+      margin-top: 28px;
+      padding: 18px;
+      border: 1px solid rgba(202, 231, 199, .13);
+      border-radius: 14px;
+      background: rgba(8, 20, 12, .2);
+    }
+
+    .status-guide h2 { margin: 0 0 12px; font-size: 1.4rem; }
+    .status-guide-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+    .status-guide-list li { padding: 10px 12px; border-radius: 9px; background: rgba(8, 20, 12, .3); color: #c3d0c5; font-size: .82rem; line-height: 1.45; }
+    .status-guide-list strong { display: block; margin-bottom: 3px; color: #edf5ed; }
+
+    .page-item {
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1px solid rgba(202, 231, 199, .13);
+      border-radius: 10px;
+      background: rgba(8, 20, 12, .22);
+    }
+
+    .page-name { overflow: hidden; color: #edf5ed; font-size: .95rem; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+
+    .page-status {
+      flex: 0 0 auto;
+      color: #c3d0c5;
+      font-size: .85rem;
+      font-weight: 650;
+      text-align: right;
+    }
+
+    .page-status[data-state="online"] {
+      color: #b7f58a;
+      text-shadow: 0 0 4px rgba(166, 255, 77, .28);
+    }
+    .page-status[data-state="error"] {
+      color: #ffb0a7;
+      text-shadow: 0 0 4px rgba(255, 105, 92, .28);
+    }
+    .page-status[data-state="maintenance"] {
+      color: #e8d18b;
+      text-shadow: 0 0 4px rgba(232, 209, 139, .28);
+    }
+
+    .page-status[data-state="checking"]::before {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      margin-right: 7px;
+      border: 1px solid currentColor;
+      border-right-color: transparent;
+      border-radius: 50%;
+      content: "";
+      animation: spin .8s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .note { margin: 8px 0 0; color: #9fb1a2; font-size: .78rem; line-height: 1.4; }
+
+    @media (max-width: 640px) {
+      body { padding: 12px; }
+      .page-list { grid-template-columns: 1fr; gap: 8px; }
+      .page-item { padding: 12px 14px; }
+      .section-heading { align-items: center; }
+      .status-guide-list { grid-template-columns: 1fr; }
+    }
+
+    body.status-page header.wrap.nav > .brand img.brand-wordmark {
+      height: 28px !important;
+      max-width: 132px !important;
+    }
+
+    @media (min-width: 901px) {
+      body.status-page header.wrap.nav {
+        grid-template-columns: max-content max-content !important;
+        grid-template-areas: "brand links" !important;
+        justify-content: center !important;
+        gap: 18px !important;
+      }
+
+      body.status-page header.wrap.nav > .brand {
+        justify-self: start !important;
+      }
+
+      body.status-page header.wrap.nav > .nav-links {
+        justify-self: center !important;
+        justify-content: center !important;
+        flex-wrap: wrap;
+        gap: 5px 12px;
+      }
+    }
+
+    @media (min-width: 601px) and (max-width: 900px) {
+      body.status-page header.wrap.nav {
+        grid-template-columns: minmax(0, 1fr) max-content 40px !important;
+        grid-template-areas: "brand home menu" !important;
+      }
+
+      body.status-page header.wrap.nav > .brand {
+        position: static !important;
+        grid-area: brand !important;
+        justify-self: start !important;
+        transform: none !important;
+      }
+    }
+
+    @media (max-width: 600px) {
+      body.status-page header.wrap.nav {
+        grid-template-columns: minmax(0, 1fr) 40px !important;
+        grid-template-areas: "brand menu" !important;
+      }
+
+      body.status-page header.wrap.nav > .brand {
+        position: static !important;
+        grid-area: brand !important;
+        justify-self: start !important;
+        transform: none !important;
+      }
+
+      body.status-page header.wrap.nav > .brand img.brand-wordmark {
+        height: 24px !important;
+        max-width: 112px !important;
+      }
+
+      body.status-page header.wrap.nav > .mobile-home {
+        display: none !important;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .page-status[data-state="checking"]::before { animation: none; }
+    }
+  </style>
+<link rel="stylesheet" href="assets/shared/theme-mode.css?v=28" data-theme-styles>
+  <style>
+    body.status-page {
+      padding: 14px clamp(12px, 2.5vw, 28px);
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(166, 255, 77, .12), transparent 42%),
+        #101a13;
+    }
+
+    body.status-page header.wrap.nav {
+      position: relative !important;
+      top: auto !important;
+      align-self: center !important;
+      width: calc(100% - 24px) !important;
+      max-width: 900px !important;
+      height: 58px !important;
+      min-height: 58px !important;
+      margin: 12px 0 0 !important;
+      padding: 8px 14px !important;
+      border: 1px solid rgba(202, 231, 199, .16) !important;
+      border-radius: 16px !important;
+      background: rgba(16, 31, 20, .94) !important;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, .18);
+    }
+
+    body.status-page > footer.footer {
+      align-self: center !important;
+      width: calc(100% - 24px) !important;
+      max-width: 900px !important;
+      margin: 14px 0 12px !important;
+      display: flex !important;
+      padding: 14px 18px !important;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border: 1px solid rgba(202, 231, 199, .14);
+      border-radius: 16px;
+      background: rgba(8, 20, 12, .3);
+      text-align: center;
+    }
+
+    body.status-page > footer.footer .footer-meta {
+      display: flex;
+      width: 100%;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    body.status-page > footer.footer .footer-copy {
+      margin: 0 !important;
+      white-space: normal;
+    }
+
+    body.status-page > footer.footer .footer-provider-block {
+      display: grid;
+      justify-items: center;
+      gap: 4px;
+    }
+
+    body.status-page > footer.footer .footer-links {
+      justify-content: center !important;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      margin: 0;
+    }
+
+    main.page.status-page-main {
+      align-self: center;
+      flex: 0 0 auto;
+      width: calc(100% - 24px) !important;
+      max-width: 900px !important;
+      margin-left: 0 !important;
+      margin-right: 0 !important;
+      padding-bottom: 18px !important;
+    }
+
+    .status-error-hero {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 20px;
+      min-height: 190px;
+      margin: 14px 0;
+      padding: clamp(18px, 4vw, 30px);
+      overflow: hidden;
+      border: 1px solid rgba(202, 231, 199, .17);
+      border-radius: 18px;
+      background:
+        linear-gradient(120deg, rgba(28, 49, 34, .96), rgba(11, 24, 15, .95)),
+        #14271b;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, .22);
+    }
+
+    .status-error-copy,
+    .status-check-badge {
+      position: relative;
+      z-index: 1;
+    }
+
+    .status-error-copy .eyebrow {
+      margin-bottom: 9px;
+      color: #a6ff4d;
+    }
+
+    .status-error-copy h1 {
+      margin: 0;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: clamp(1.8rem, 5vw, 2.8rem);
+      font-weight: 800;
+      letter-spacing: -.07em;
+      line-height: 1.05;
+    }
+
+    .status-error-copy h1 span { color: #a6ff4d; }
+    .status-error-copy .intro { max-width: 470px; margin-top: 9px; }
+
+    .status-check-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 11px 14px;
+      border: 1px solid rgba(166, 255, 77, .25);
+      border-radius: 999px;
+      background: rgba(8, 20, 12, .5);
+      color: #c3d0c5;
+      font: 700 .72rem/1 ui-monospace, SFMono-Regular, Consolas, monospace;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .status-check-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #a6ff4d;
+      box-shadow: 0 0 12px rgba(166, 255, 77, .6);
+    }
+
+    .status-guide {
+      margin: 12px 0 17px;
+      padding: 12px 14px;
+      border: 1px solid rgba(202, 231, 199, .12);
+      border-radius: 13px;
+      background: rgba(8, 20, 12, .26);
+    }
+
+    .status-guide h2 {
+      margin: 0 0 8px;
+      font: 700 .86rem/1.3 ui-monospace, SFMono-Regular, Consolas, monospace;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+
+    .status-guide-list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .status-guide-list li {
+      padding: 7px 9px;
+      border: 1px solid rgba(202, 231, 199, .09);
+      background: rgba(8, 20, 12, .24);
+      font-size: .75rem;
+    }
+
+    .status-guide-list strong {
+      display: inline;
+      margin: 0 5px 0 0;
+      color: #edf5ed;
+    }
+
+    .status-guide .note { margin-top: 7px; }
+    .status-page-main .section-heading { margin: 0 0 6px; }
+    .status-page-main .section-heading h2 { font-size: 1.45rem; }
+    .status-page-main #check-note { margin: 0 0 8px; }
+    .status-tabs { margin-top: 8px; }
+    .status-tabs h3 {
+      margin: 0 0 7px;
+      color: #edf5ed;
+      font-size: .9rem;
+    }
+    .status-page-main .page-list { gap: 6px; }
+    .status-page-main .page-item { padding: 8px 10px; }
+    .status-page-main .page-name { font-size: .86rem; }
+    .status-page-main .page-status { font-size: .75rem; }
+    .status-page-main .feature-list { margin-top: 8px; }
+    .status-page-main > section > .note { margin-top: 7px; }
+
+    @media (max-width: 640px) {
+      body.status-page { padding: 10px; }
+      .status-error-hero { grid-template-columns: minmax(0, 1fr); min-height: 158px; }
+      .status-check-badge { justify-self: start; }
+      .status-guide-list { grid-template-columns: 1fr; }
+      .status-guide-list li { padding: 6px 8px; }
+    }
+  </style>
+</head>
+<body class="status-page">
+  <header class="wrap nav">
+    <a class="brand" href="info.html" aria-label="CLFL - CLFL"><img class="brand-wordmark" src="assets/brand/clfl-wordmark.png?v=1" alt=""></a>
+    <a class="mobile-home" href="index.html">Home</a>
+    <button class="menu" type="button" aria-label="Menu openen" aria-expanded="false" aria-controls="primary-navigation">☰</button>
+    <nav id="primary-navigation" class="nav-links" aria-label="Hoofdnavigatie">
+      <a href="index.html">Home</a>
+      <a href="over.html#overmij">Over mij</a>
+      <a href="cv.html">CV</a>
+      <a href="werkplaats.html">Werkplaats</a>
+      <a href="ervaring.html">Ervaring</a>
+      <a href="projecten.html">Projecten</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+  <main class="page status-page-main">
+      <section class="status-error-hero" aria-labelledby="status-title">
+        <div class="status-error-copy">
+          <p class="eyebrow">CLFL · SERVICESTATUS</p>
+          <h1 id="status-title">Pagina’s <span>controleren.</span></h1>
+          <p class="intro">We controleren welke onderdelen van de website bereikbaar zijn.</p>
+        </div>
+        <div class="status-check-badge"><span class="status-check-dot" aria-hidden="true"></span>Pagina-check</div>
+      </section>
+      <section class="status-guide" aria-labelledby="status-guide-title">
+        <h2 id="status-guide-title">Statuslegenda</h2>
+        <ul class="status-guide-list">
+          <li><strong>Actief</strong>Pagina reageert.</li>
+          <li><strong>Niet actief</strong>Pagina niet bereikbaar.</li>
+          <li><strong>Onderhoud</strong>Pagina is in onderhoud.</li>
+        </ul>
+      </section>
+      <section aria-labelledby="availability-title">
+        <p class="navigation-notice" id="navigation-notice" role="status" aria-live="polite" hidden>De volgende pagina kan niet worden opengemaakt vanwege werkzaamheden</p>
+
+        <div class="section-heading">
+          <h2 id="availability-title">Beschikbaarheid</h2>
+        </div>
+        <p class="note" id="check-note" role="status" aria-live="polite">Pagina’s worden gecontroleerd…</p>
+        <section class="status-tabs" aria-labelledby="status-tabs-title">
+          <h3 id="status-tabs-title">Tabbladen</h3>
+          <ul class="page-list" aria-label="Bereikbaarheid van de websitepagina’s">
+            <li class="page-item" data-page="index.html"><span class="page-name">Home</span><span class="page-status" data-state="checking">Controleren</span></li>
+            <li class="page-item" data-page="info.html"><span class="page-name">Info</span><span class="page-status" data-state="checking">Controleren</span></li>
+            <li class="page-item" data-page="over.html"><span class="page-name">Over mij</span><span class="page-status" data-state="checking">Controleren</span></li>
+            <li class="page-item" data-page="cv.html"><span class="page-name">CV</span><span class="page-status" data-state="checking">Controleren</span></li>
+            <li class="page-item" data-page="werkplaats.html"><span class="page-name">Werkplaats</span><span class="page-status" data-state="checking">Controleren</span></li>
+            <li class="page-item" data-page="ervaring.html"><span class="page-name">Ervaring</span><span class="page-status" data-state="checking">Controleren</span></li>
+            <li class="page-item" data-page="projecten.html"><span class="page-name">Projecten</span><span class="page-status" data-state="checking">Controleren</span></li>
+            <li class="page-item" data-page="fotografie.html"><span class="page-name">Fotografie</span><span class="page-status" data-state="checking">Controleren</span></li>
+            <li class="page-item" data-page="persoonlijke-website.html"><span class="page-name">Persoonlijke website</span><span class="page-status" data-state="checking">Controleren</span></li>
+            <li class="page-item" data-page="steam.html"><span class="page-name">Steam</span><span class="page-status" data-state="checking">Controleren</span></li>
+          </ul>
+        </section>
+        <ul class="page-list feature-list" aria-label="Andere websitefuncties">
+          <li class="page-item" data-page="zoeken.html"><span class="page-name">Zoekbalk functie</span><span class="page-status" data-state="checking">Controleren</span></li>
+          <li class="page-item" data-page="contact.html"><span class="page-name">Contactpagina</span><span class="page-status" data-state="checking">Controleren</span></li>
+        </ul>
+        <p class="note">De controle kijkt of de pagina bereikbaar is of in onderhoud staat; ze test niet alle functies.</p>
+      </section>
+    </main>
+
+  <footer class="wrap footer">
+    <div class="footer-meta">
+      <span class="footer-copy">© <span id="year"></span> <img class="footer-brand-icon" src="assets/brand/clfl-icon.png?v=2" alt=""> CLFL</span>
+      <div class="footer-provider-block">
+        <span class="footer-provider-caption">Deze website wordt beschermd door de volgende providers</span>
+        <div class="footer-providers" aria-label="Websiteproviders">
+          <a class="footer-provider" href="https://www.strato.de/" target="_blank" rel="noopener noreferrer"><span>STRATO</span></a>
+          <a class="footer-provider" href="https://www.cloudflare.com/" target="_blank" rel="noopener noreferrer"><span>Cloudflare</span></a>
+        </div>
+      </div>
+    </div>
+    <nav class="footer-links" aria-label="Voetnavigatie">
+      <a href="index.html">Home</a>
+      <a href="info.html">Info</a>
+      <a href="projecten.html">Projecten</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </footer>
+  <script>document.querySelectorAll("#year").forEach(el => el.textContent = new Date().getFullYear());</script>
+  <script src="assets/shared/site-shell-navigation-16ab68ae35.js"></script>
+  <script src="assets/shared/page-maintenance-check.js"></script>
+  <script>
+    const navigationNotice = document.querySelector("#navigation-notice");
+    const menuButton = document.querySelector("button.menu");
+    const navigation = document.querySelector("#primary-navigation");
+
+    const showMaintenanceNotice = () => {
+      navigationNotice.hidden = false;
+      if (typeof window.clflSmoothScrollToElement === "function") {
+        window.clflSmoothScrollToElement(navigationNotice, 1400);
+      } else {
+        navigationNotice.scrollIntoView({ block: "center" });
+      }
+    };
+
+    const setMenuOpen = isOpen => {
+      navigation.classList.toggle("open", isOpen);
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+      menuButton.setAttribute("aria-label", isOpen ? "Menu sluiten" : "Menu openen");
+    };
+
+    document.addEventListener("click", async event => {
+      if (!(event.target instanceof Element)) return;
+      const clickedMenuButton = event.target.closest("button.menu");
+      const navigationLink = event.target.closest("a.brand, a.mobile-home, .nav-links a, .footer-links a");
+
+      if (clickedMenuButton) {
+        if (clickedMenuButton.getAttribute("aria-expanded") === "true") return;
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        const pageStatuses = await Promise.all(
+          [...navigation.querySelectorAll("a")].map(link => window.clflCheckPageStatus(link.href))
+        );
+        if (pageStatuses.includes("maintenance")) {
+          showMaintenanceNotice();
+          return;
+        }
+        setMenuOpen(true);
+        return;
+      }
+
+      if (!navigationLink) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      const status = await window.clflCheckPageStatus(navigationLink.href);
+      if (status === "maintenance") {
+        setMenuOpen(false);
+        showMaintenanceNotice();
+        return;
+      }
+      window.location.assign(navigationLink.href);
+    }, true);
+
+    (() => {
+      const items = [...document.querySelectorAll(".page-item[data-page]")];
+      const note = document.querySelector("#check-note");
+      const localPreview = window.location.protocol === "file:";
+      const updateStatus = async item => {
+        const status = item.querySelector(".page-status");
+        const result = await window.clflCheckPageStatus(item.dataset.page);
+        status.dataset.state = result === "active" ? "online" : result === "inactive" ? "error" : "maintenance";
+        status.textContent = result === "active" ? "Actief" : result === "inactive" ? "Niet actief" : "Onderhoud";
+      };
+
+      if (localPreview) {
+        note.textContent = "Live statuscontrole is beschikbaar zodra de website is gehost.";
+      }
+
+      Promise.all(items.map(updateStatus)).then(() => {
+        if (!localPreview) {
+          note.textContent = `Controle bijgewerkt: ${new Date().toLocaleTimeString("nl-NL", { hour: "2-digit", minute: "2-digit" })}.`;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

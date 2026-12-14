@@ -31,7 +31,7 @@ Status: **stap 1 (inventarisatie + plan) afgerond. Stap 2 is NIET afgerond en st
 | Wachtwoord instellen | Hfdst 1 ond. 1-2 | 5 (9) |
 
 - Aangepast: `documenten/ms-dos/*.docx` (nu demo, zelfde bestandsnamen), `assets/img/verslagen/<verslag>/p-NN.jpg` (opnieuw gerenderd, 993×1404), `verslag-*.html` (`data-n` en miniaturen), kaarten in `verslagen.html` en `index.html` (aantal pagina's).
-- Opschoning in de demo's: inhoudsopgave bijgewerkt (verwijderde onderdelen weg, paginanummers kloppen), losse lege "1." op de MS-DOS-inhoudsopgavepagina verwijderd, kapotte lege inhoudsopgave ("Geen inhoudsopgavegegevens gevonden") bij Wachtwoord instellen verwijderd, ongebruikte afbeeldingen uit de `.docx` gehaald.
+- Opschoning in de demo's: inhoudsopgave bijgewerkt (verwijderde onderdelen weg, paginanummers kloppen; bij Doom installeren toont de inhoudsopgave alle 4 bewaarde onderdelen: Hfdst 1 ond. 1-2 en Hfdst 2 ond. 1-2), losse lege "1." op de MS-DOS-inhoudsopgavepagina verwijderd, kapotte lege inhoudsopgave ("Geen inhoudsopgavegegevens gevonden") bij Wachtwoord instellen verwijderd, ongebruikte afbeeldingen uit de `.docx` gehaald.
 - **Niet aangepast:** woordenindex en bronvermelding zijn ongewijzigd (kunnen termen bevatten uit weggelaten onderdelen), covers met naam/studentnummer/docent (F1) en cover-titelfouten (F3).
 - **Originelen (volledige verslagen):** staan in de git-geschiedenis, bijv. `git show e5ece8c:documenten/ms-dos/<naam>.docx` en `git show e5ece8c:assets/img/verslagen/<naam>/p-NN.jpg`.
 - **Getest:** alle 6 verslagpagina's openen, alle paginabeelden laden (geen 404), teller klopt (bijv. 5 / 8), kaarten tonen het nieuwe aantal pagina's.

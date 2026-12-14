@@ -17,6 +17,27 @@ Status: **stap 1 (inventarisatie + plan) afgerond. Stap 2 is NIET afgerond en st
 - [ ] **Veel meer informatie van de oude site overnemen** (Over, CV, Ervaring, Projecten/NumCals, Werkplaats-vaardigheden, enz.). Alleen overnemen wat de oude site echt zegt; niets verzinnen. Bronnen: branch `Old-website-Build`.
 - [ ] Na elke wijziging: testen (desktop, tablet, mobiel, licht/donker), README bijwerken, rapporteren en wachten op akkoord.
 
+## 0c. AFGEROND (na stap 1, op verzoek van de opdrachtgever; 14-12-2026)
+
+**Demo-verslagen (F2 opgelost):** de site toont en biedt nu alleen ingekorte demo's van de 6 verslagen. Regel van de opdrachtgever: **maximaal 2 hoofdstukken, en per hoofdstuk alleen de eerste 2 onderdelen** (een verslag met 1 hoofdstuk toont de eerste 2 onderdelen). Voorblad, inhoudsopgave, bronvermelding en woordenindex blijven staan; de rode pijlen en kaders zitten in de screenshots zelf en zijn ongewijzigd.
+
+| Verslag | Bewaard | Pagina's (was) |
+|---|---|---|
+| MS-DOS installeren | Hfdst 1 ond. 1-2, Hfdst 2 ond. 1-2 | 8 (24) |
+| Partities maken | Hfdst 1 ond. 1-2, Hfdst 2 ond. 1-2 | 8 (16) |
+| Doom installeren | Hfdst 1 ond. 1-2, Hfdst 2 ond. 1-2 | 6 (18) |
+| Mappen maken | Hfdst 1 ond. 1-2 | 6 (8) |
+| Naam veranderen | Hfdst 1 ond. 1-2 | 6 (10) |
+| Wachtwoord instellen | Hfdst 1 ond. 1-2 | 5 (9) |
+
+- Aangepast: `documenten/ms-dos/*.docx` (nu demo, zelfde bestandsnamen), `assets/img/verslagen/<verslag>/p-NN.jpg` (opnieuw gerenderd, 993×1404), `verslag-*.html` (`data-n` en miniaturen), kaarten in `verslagen.html` en `index.html` (aantal pagina's).
+- Opschoning in de demo's: inhoudsopgave bijgewerkt (verwijderde onderdelen weg, paginanummers kloppen), losse lege "1." op de MS-DOS-inhoudsopgavepagina verwijderd, kapotte lege inhoudsopgave ("Geen inhoudsopgavegegevens gevonden") bij Wachtwoord instellen verwijderd, ongebruikte afbeeldingen uit de `.docx` gehaald.
+- **Niet aangepast:** woordenindex en bronvermelding zijn ongewijzigd (kunnen termen bevatten uit weggelaten onderdelen), covers met naam/studentnummer/docent (F1) en cover-titelfouten (F3).
+- **Originelen (volledige verslagen):** staan in de git-geschiedenis, bijv. `git show e5ece8c:documenten/ms-dos/<naam>.docx` en `git show e5ece8c:assets/img/verslagen/<naam>/p-NN.jpg`.
+- **Getest:** alle 6 verslagpagina's openen, alle paginabeelden laden (geen 404), teller klopt (bijv. 5 / 8), kaarten tonen het nieuwe aantal pagina's.
+
+**F11 opgelost:** elke pagina heeft nu een eigen `<meta name="description">` (voorheen 13× dezelfde); Home heeft een beschrijvende titel ("CLFL · ICT en computertechniek").
+
 ## 0. Afspraken
 
 | Onderwerp | Afspraak |
@@ -117,11 +138,10 @@ Verder ziet het er netjes uit; de verslagviewer werkt goed met swipe en pinch.
 9. **Beveiligingsheaders** (Worker van oude site) zijn niet meegenomen.
 10. Logo/wordmark van de oude site (768 px) vervangen door klein icoon van 192 px.
 
-## 4b. Fouten en risico's gevonden
+## 4b. Fouten en risico's gevonden (F2 en F11 zijn opgelost en hier verwijderd, zie §0c)
 | # | Ernst | Bevinding |
 |---|---|---|
 | F1 | **Hoog (privacy)** | Naam, studentnummer en docent staan publiek op alle omslagen (afbeeldingen + `.docx`). |
-| F2 | **Hoog (beleid)** | Nieuwe site biedt de **volledige** `.docx` voor iedereen aan; de oude site toonde ingekorte demo's en vroeg de volledige versie aan via contact. Bewuste keuze nodig. |
 | F3 | Middel (inhoud) | Omslag van "Mappen maken" heet *Msdos Naam Veranderen*; omslag van "Naam veranderen" heet *Bewerken Msdos*; "Partitie s Maken" (typfout); "Simpel en invoudig" (typfout). Titel op de site komt dus niet overeen met het document. |
 | F4 | Middel | Omslagbox met gegevens in "Mappen maken"/"Wachtwoord" wordt afgesneden (tekst onleesbaar). |
 | F5 | Middel | Oud en nieuw `.docx` verschillen (andere bestanden); onduidelijk welke de definitieve versie is. |
@@ -130,7 +150,6 @@ Verder ziet het er netjes uit; de verslagviewer werkt goed met swipe en pinch.
 | F8 | Laag | Foto's alleen via horizontaal scrollen; geen raster, geen bijschriften, geen locatie/datum. |
 | F9 | Laag | Foto's 1400 px zonder `srcset`; verslagafbeeldingen kunnen als WebP/AVIF kleiner. |
 | F10 | Laag | Sidebar is in elke pagina gekopieerd: een menu-wijziging moet 13× gedaan worden. |
-| F11 | Laag | `<title>` "Home · CLFL" is niet beschrijvend; verslagpagina's hebben geen eigen description. |
 
 ## 5. Verbeterplan (volgende stappen)
 
@@ -169,7 +188,7 @@ Verder ziet het er netjes uit; de verslagviewer werkt goed met swipe en pinch.
 20. Controle links, afbeeldingen, downloads; oplevering en implementatie op STRATO/Cloudflare.
 
 ## 6. Open vragen voor de opdrachtgever
-1. **Volledige verslagen openbaar?** Alles downloadbaar (nu), of ingekorte demo's en volledig op aanvraag (zoals oud)?
+1. ~~Volledige verslagen openbaar?~~ **Beantwoord:** alleen demo-versies (ingekort) op de site, zie §0c.
 2. **Persoonsgegevens op omslagen:** anonimiseren (alleen voornaam of initialen) of bewust zichtbaar laten?
 3. **Stijl:** nieuwe lichtgroene stijl behouden, de oude donkere limoenstijl terugbrengen, of mengen?
 4. **Projecten en Steam:** terug op de site? Alleen NumCals, ook Steam?
@@ -223,6 +242,8 @@ Verder ziet het er netjes uit; de verslagviewer werkt goed met swipe en pinch.
 Feitelijke stand van de code (zonder goedkeuring): zijbalk met in-/uitklapknop en instellingen, lade op kleine schermen, automatisch licht/donker, herschreven `style.css`. Op Home is de hero compacter gemaakt en zijn de twee knoppen in `<div class="btns">` gezet. De punten uit §0b zijn **niet** gedaan. Deze code is getest in Chromium-emulatie (geen horizontaal scrollen, geen consolefouten), niet op echte toestellen.
 
 Bekend: de zijbalk-markup staat nog 13× gekopieerd; in de verslagviewer staan twee "<"-knoppen.
+
+**Demo-verslagen + F11 (14-12-2026):** uitgevoerd op verzoek, zie §0c. Stap 2 (§0b) is hiermee niet gedaan.
 
 **Repo:** GitHub `Tenqo/Website-` (privé). `main` = huidige build, `Old-website-Build` = oude site. De root-`README.md` bevat een kopie van dit bestand: werk beide bij.
 

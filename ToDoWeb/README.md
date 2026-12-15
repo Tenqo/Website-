@@ -1,21 +1,21 @@
 # ToDoWeb — CLFL website: inventarisatie en verbeterplan
 
-Status: **stap 1 (inventarisatie + plan) afgerond. Stap 2 is NIET afgerond en staat open (zie §0b).** · laatst bijgewerkt: 14-12-2026
-**Opdrachtgever heeft gezegd: nog niet aan de website zelf werken tot hij het zegt.** Alleen de README is bijgewerkt.
+Status: **stap 1 afgerond. Stap 2 is uitgevoerd op 15-12-2026 en wacht op akkoord van de opdrachtgever (zie §0b). Niet doorgaan met stap 3 zonder akkoord en zonder stappenlijst.** · laatst bijgewerkt: 15-12-2026
 
 > **Voor een volgende AI:** lees eerst §8 (werkwijze, regels, technische notities en logboek). Doe geen nieuwe totaalanalyse; §1 t/m §7 beschrijven de situatie *vóór* stap 2 en blijven als achtergrond staan.
 
-## 0b. STAP 2 — OPEN TO-DO (nog niets hiervan is uitgevoerd of goedgekeurd)
+## 0b. STAP 2 — UITGEVOERD (15-12-2026), WACHT OP AKKOORD
 
-> Stap 2 is door de opdrachtgever niet goedgekeurd: de gevraagde wijzigingen zijn niet in de site te zien. Begin pas aan de code als de opdrachtgever dat zegt. De eerdere vermelding "stap 2 klaar" is verwijderd.
+> De opdrachtgever vond eerder dat stap 2 niet in de site te zien was; daarom is alles hieronder opnieuw en zichtbaar gebouwd en getest. Wacht op akkoord/feedback.
 
-- [ ] **Beter CV:** `cv.html` herontwerpen en uitbreiden (duidelijker indeling, meer inhoud uit de oude site: opleiding, stages/banen, certificaat, talen, vaardigheden). Niets verzinnen; controle van data zie F6 in §4b.
-- [ ] **Hero-knop op Home:** de knop "Bekijk mijn verslagen" vervangen door een knop **"CV"** die naar `cv.html` linkt. De tekst "Bekijk mijn verslagen" mag er dan niet meer staan (op Home).
-- [ ] **QOL-verbeteringen (quality of life)** toevoegen, bijv. skip-link, "terug naar boven", betere terug-knop in verslagen, duidelijkere actieve staat, breadcrumbs in verslagen, zoekfunctie. Voorstel aan opdrachtgever voorleggen als er twijfel is.
-- [ ] **Alle foto's van de oude site** toevoegen aan Fotografie (nu 8 van 21; zie §4 punt 5 voor de ontbrekende foto's). Bronmap: branch `Old-website-Build`.
-- [ ] **Werkplaats en Verslagen samenvoegen tot één pagina (één tab/HTML-bestand)** met eigen URL; zijbalk bijwerken in alle pagina's (nu 2 aparte items), oude URL's laten doorverwijzen of links aanpassen.
-- [ ] **Veel meer informatie van de oude site overnemen** (Over, CV, Ervaring, Projecten/NumCals, Werkplaats-vaardigheden, enz.). Alleen overnemen wat de oude site echt zegt; niets verzinnen. Bronnen: branch `Old-website-Build`.
-- [ ] Na elke wijziging: testen (desktop, tablet, mobiel, licht/donker), README bijwerken, rapporteren en wachten op akkoord.
+- [x] **Beter CV (`cv.html`):** kop + knoppen, tijdlijn Opleiding en Werkervaring met volledige teksten uit de oude CV-pagina, zijkolom met Certificaat (T&T Kisters, status Verlopen), Talen, Vaardigheden en Interesses. Tweekoloms op desktop (zijkolom blijft staan bij scrollen), één kolom op telefoon. Schoolnamen (Brandenberg College, Yuverta College Heerlen) komen uit de nieuwe build; de oude site noemde ze niet.
+- [x] **Home-hero:** knop "Bekijk mijn verslagen" is nu **"CV"** (link `cv.html`). Op Home staat de tekst "Bekijk mijn verslagen" niet meer.
+- [x] **Werkplaats + Verslagen = één pagina** (`werkplaats.html`, secties met anker: `#controle`, `#gereedschap`, `#vaardigheden`, `#verslagen`, `#zelf-proberen`). Zijbalk heeft nog maar 6 items (Home, Over mij, CV, Werkplaats, Foto's, Contact) op alle pagina's. `verslagen.html` blijft bestaan als doorverwijspagina naar `werkplaats.html#verslagen`; verslagviewers markeren "Werkplaats" als actief en hun terugknop gaat naar `#verslagen`. Sitemap bijgewerkt. Nieuw op de pagina, uit de oude site: "Mijn ICT-vaardigheden" (5 kaarten), "Zelf proberen" (Word Online, VirtualBox, FreeDOS) en de melding dat het demo's zijn met link naar Contact.
+- [x] **Alle foto's van de oude site:** 16 foto's (de oude galerij had er 16, niet 21 zoals eerder in §4 stond) in 3 categorieën: Techniek en IT (3), Dieren (6), Gebouwen en verkeer (7), met filterknoppen. 8 nieuwe bestanden in `assets/foto/`. `moederbord.jpg` wordt nu gebruikt.
+- [x] **Veel meer info van de oude site:** Over mij uitgebreid (vakgebied ICT-hardware, talen, Naast mijn werk: fotografie/gamen/reizen met Steam-link, stage Relim, eigen project **NumCals** met GitHub-link `Tenqo/NumCals`, certificaat). Alleen tekst uit de oude site gebruikt; niets verzonnen.
+- [x] **QOL:** skip-link "Naar de inhoud" (alle pagina's), knop "Terug naar boven" (lange pagina's), lightbox met vorige/volgende + teller + pijltjestoetsen (foto's en Home-rij), fotofilter, pijltjestoetsen in de Werkplaats-tabs, ankerknoppen op Werkplaats, nieuwe terugknop-icoon in de verslagviewer (was gelijk aan "vorige pagina"), grotere tikdoelen (≥44 px), unieke beschrijving per pagina.
+- **Niet gedaan (bewust of later):** zoekfunctie, Steam-pagina, aparte Projecten-pagina (NumCals staat op Over mij), contactformulier-backend (§4 punt 1), statuspagina/404/bedankpagina, cookie-/privacypagina, breadcrumbs, F1/F3 (covers met naam/titelfout), F10 (zijbalk 13× gekopieerd).
+- **Getest (Chromium/Playwright, geen echte toestellen):** 13 pagina's × 7 viewports × licht/donker: geen horizontaal scrollen, geen console- of 404-fouten, zijbalk op elke pagina, geen onderbalk, tikdoelen ≥40 px. Interactie: hero-knop, 6 zijbalkitems, `verslagen.html`-doorverwijzing, ankers, tabs met pijltjes, terug-naar-boven, skip-link, 16 foto's, filter, lightbox (open, volgende, vorige, sluiten, filter-bewust), viewer-terugknop en actief item.
 
 ## 0c. AFGEROND (na stap 1, op verzoek van de opdrachtgever; 14-12-2026)
 
@@ -128,10 +128,10 @@ Verder ziet het er netjes uit; de verslagviewer werkt goed met swipe en pinch.
 
 ## 4. Wat ontbreekt (t.o.v. oude site en een complete portfolio) — stand na stap 1
 1. **Contactformulier werkt niet lokaal/zonder backend:** post naar `/api/contact`, maar `_worker.js` zit niet in de nieuwe zip; geen verzendfeedback, geen foutmelding, geen bedankpagina. Zichtbare ontwikkeltekst "Het formulier werkt op de echte website (STRATO en Cloudflare)".
-2. **Projecten/NumCals** en **Steam** zijn verdwenen.
-3. **Over mij/CV zijn uitgekleed:** certificaat, talen, vaardigheden, omschrijvingen per baan/stage ontbreken.
-4. **Werkplaats is dun:** vijf tabs met één zin; de oude pagina "ICT-vaardigheden" (koppeling met kwalificatiedossier ICT-medewerker) is weg.
-5. **Fotografie:** 8 van 21 foto's; geen categorieën (techniek, dieren, gebouwen); `moederbord.jpg` staat in de map maar wordt nergens gebruikt; ontbrekend: makaak, dier-in-het-groen, otter-zwemmen, straatbeeld, straat-in-de-stad, gebouwen-en-lucht, besturingskast, industriële installatie.
+2. **Projecten/NumCals** en **Steam** zijn verdwenen. *(NumCals staat sinds stap 2 op Over mij; Steam-pagina nog niet.)*
+3. ~~**Over mij/CV zijn uitgekleed:**~~ *(opgelost in stap 2)* certificaat, talen, vaardigheden, omschrijvingen per baan/stage ontbreken.
+4. ~~**Werkplaats is dun:**~~ *(opgelost in stap 2; samengevoegd met Verslagen)* vijf tabs met één zin; de oude pagina "ICT-vaardigheden" (koppeling met kwalificatiedossier ICT-medewerker) is weg.
+5. ~~**Fotografie:** 8 van 21 foto's;~~ *(opgelost in stap 2: alle 16 foto's van de oude site staan erop)* Oude tekst: geen categorieën (techniek, dieren, gebouwen); `moederbord.jpg` staat in de map maar wordt nergens gebruikt; ontbrekend: makaak, dier-in-het-groen, otter-zwemmen, straatbeeld, straat-in-de-stad, gebouwen-en-lucht, besturingskast, industriële installatie.
 6. **Zoeken, statuspagina, onderhoudspagina, bedankpagina, 404** ontbreken.
 7. **Cookie-/privacyinformatie** ontbreekt (oude site had consent-component). Er is geen privacyverklaring, terwijl er een contactformulier is.
 8. **SEO/meta:** geen `canonical`, Open Graph, `robots.txt`; sitemap gebruikt relatieve URL's (`/index.html`), ongeldig volgens de standaard; verslagpagina's niet in sitemap.
@@ -202,7 +202,7 @@ Verder ziet het er netjes uit; de verslagviewer werkt goed met swipe en pinch.
 - [x] Pagina's, navigatie, vormgeving, verslagen en persoonlijke info geïnventariseerd
 - [x] Desktop-, tablet- en mobielcontrole uitgevoerd (screenshots + metingen)
 - [x] `ToDoWeb/README.md` aangemaakt
-- [ ] Stap 2 — OPEN, zie §0b (niet afgerond)
+- [x] Stap 2 — uitgevoerd 15-12-2026, wacht op akkoord (zie §0b)
 - [ ] Antwoorden op §6
 - [ ] Stap 3 en verder — wachten op akkoord en stappenlijst
 
@@ -218,7 +218,7 @@ Verder ziet het er netjes uit; de verslagviewer werkt goed met swipe en pinch.
 4. Bestaande functionaliteit en informatie behouden. **Geen** persoonlijke info, ervaring, kwalificaties of projectdetails verzinnen.
 5. Na elk bericht een zip van de map `clfl-website` (inclusief `ToDoWeb/`) aanleveren.
 6. `ToDoWeb/` staat bewust in `clfl-website/` zodat één map genoeg is bij een AI-wissel. **Niet uploaden naar de live server** (bevat interne bevindingen).
-7. Staptelling: stap 1 = inventarisatie, stap 2 = ontwerp, navigatie en inhoud, **open** (zie §0b). De opdrachtgever noemde zes stappen maar de lijst voor stap 3 t/m 6 is nog **niet aangeleverd**; de voorlopige indeling in §5 geldt tot die er is.
+7. Staptelling: stap 1 = inventarisatie, stap 2 = ontwerp, navigatie en inhoud, **uitgevoerd, wacht op akkoord** (zie §0b). De opdrachtgever noemde zes stappen maar de lijst voor stap 3 t/m 6 is nog **niet aangeleverd**; de voorlopige indeling in §5 geldt tot die er is.
 
 ### 8.2 Technische notities (huidige stand van de code; niet goedgekeurd door de opdrachtgever)
 **Bestanden:** `assets/style.css` (secties 1 tokens · 2 basis · 3 sidebar · 4 onderdelen · 5 pagina's · 6 viewer · 7 responsive), `assets/app.js` (thema, zijbalk, instellingen, lightbox, tabs, reveal), `assets/viewer.js` (ongewijzigd).
@@ -237,14 +237,12 @@ Verder ziet het er netjes uit; de verslagviewer werkt goed met swipe en pinch.
 
 ### 8.3 Logboek
 
-**Stap 2 — NIET afgerond.** De opdrachtgever meldde dat de gevraagde wijzigingen (zie §0b) niet in de site staan. Eerdere logboekregels die stap 2 als klaar beschreven zijn verwijderd.
+**Stap 2 (15-12-2026): uitgevoerd, wacht op akkoord.** Zie §0b voor wat er is gedaan en wat niet. Bestanden aangepast: `cv.html`, `over.html`, `werkplaats.html` (nieuw: samengevoegd), `fotografie.html`, `index.html`, `verslagen.html` (nu doorverwijzing), `verslag-*.html` (terugknop, skip-link), alle zijbalken, `sitemap.xml`, `assets/style.css` (sectie 4c), `assets/app.js` (lightbox, filter, tabs, terug-naar-boven, hash-links).
 
-Feitelijke stand van de code (zonder goedkeuring): zijbalk met in-/uitklapknop en instellingen, lade op kleine schermen, automatisch licht/donker, herschreven `style.css`. Op Home is de hero compacter gemaakt en zijn de twee knoppen in `<div class="btns">` gezet. De punten uit §0b zijn **niet** gedaan. Deze code is getest in Chromium-emulatie (geen horizontaal scrollen, geen consolefouten), niet op echte toestellen.
-
-Bekend: de zijbalk-markup staat nog 13× gekopieerd; in de verslagviewer staan twee "<"-knoppen.
+Technische notities stap 2: pagina's `cv`, `over`, `werkplaats`, `fotografie` hebben bovenaan een `section.cvhead` (eyebrow, h1, lead). Nieuwe klassen: `.skip`, `.eyebrow`, `.lead`, `.anchors`, `.tag`, `.cv` (+ `.cvmain`, `.side`), `.meta`, `.kv`, `.more`, `.note`, `.gal`, `.totop`; lightbox-knoppen worden door `app.js` aangemaakt. Foto's: `data-cat` op `figure`, `data-group` op de sectie, filter via `[data-filter]`. De zijbalk-markup staat nog steeds in elke pagina gekopieerd (F10): wijzig je het menu, pas dan alle 13 bestanden aan.
 
 **Demo-verslagen + F11 (14-12-2026):** uitgevoerd op verzoek, zie §0c. Stap 2 (§0b) is hiermee niet gedaan.
 
 **Repo:** GitHub `Tenqo/Website-` (privé). `main` = huidige build, `Old-website-Build` = oude site. De root-`README.md` bevat een kopie van dit bestand: werk beide bij.
 
-**Volgende: stap 2 afmaken (§0b) zodra de opdrachtgever dat zegt. Stap 3 en verder wachten op akkoord en op de stappenlijst.**
+**Volgende: feedback/akkoord van de opdrachtgever op stap 2. Stap 3 en verder pas na akkoord en na ontvangst van de stappenlijst.**

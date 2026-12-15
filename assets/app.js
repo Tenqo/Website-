@@ -23,12 +23,12 @@ const collapsed=()=>R.dataset.rail=='c',isOpen=()=>R.dataset.nav=='open';
 const labels=()=>{
  if(!col)return;
  if(desk.matches){col.setAttribute('aria-label',collapsed()?'Zijbalk uitklappen':'Zijbalk inklappen');col.title=col.getAttribute('aria-label');col.setAttribute('aria-expanded',!collapsed())}
- else{col.setAttribute('aria-label','Menu sluiten');col.title='Menu sluiten';col.setAttribute('aria-expanded',isOpen())}
+ else{const t=isOpen()?'Menu sluiten':'Menu openen';col.setAttribute('aria-label',t);col.title=t;col.setAttribute('aria-expanded',isOpen())}
  menu?.setAttribute('aria-expanded',isOpen())};
 const openNav=()=>{R.dataset.nav='open';labels();setTimeout(()=>rail.querySelector('a.l[aria-current]')?.focus({preventScroll:true}),50)};
-const closeNav=back=>{if(!isOpen())return;delete R.dataset.nav;labels();if(back)menu?.focus()};
+const closeNav=back=>{if(!isOpen())return;delete R.dataset.nav;labels();if(back)col?.focus()};
 const closePop=()=>{pop?.classList.remove('on');setb?.setAttribute('aria-expanded','false')};
-col?.addEventListener('click',()=>{if(desk.matches){if(collapsed()){delete R.dataset.rail;s('clfl-rail','e')}else{R.dataset.rail='c';s('clfl-rail','c')}closePop();labels()}else closeNav(true)});
+col?.addEventListener('click',()=>{if(desk.matches){if(collapsed()){delete R.dataset.rail;s('clfl-rail','e')}else{R.dataset.rail='c';s('clfl-rail','c')}closePop();labels()}else isOpen()?closeNav(true):openNav()});
 menu?.addEventListener('click',()=>isOpen()?closeNav():openNav());
 $('#scrim')?.addEventListener('click',()=>closeNav(true));
 on(desk,()=>{closeNav();labels()});

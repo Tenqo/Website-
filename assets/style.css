@@ -9,7 +9,7 @@
 :root[data-theme=auto]{color-scheme:light dark}
 @media(prefers-color-scheme:dark){:root[data-theme=auto]{--bg:#0c1a14;--surf:#13251c;--ink:#eaf6ef;--mute:#96b0a2;--line:#23382d;--acc:#4fd69c;--acc-h:#6fe3b1;--acc2:#1b3a2c;--on:#06281b;--sh:0 10px 30px -12px #000;--sh-up:0 18px 36px -14px #000}}
 @media(min-width:901px){html[data-rail=c]{--rail:72px}}
-@media(max-width:900px){:root{--rail:0px;--top:calc(56px + env(safe-area-inset-top))}}
+@media(max-width:900px){:root{--rail:calc(72px + env(safe-area-inset-left,0px));--top:0px;--pad:1rem}}
 
 /* 2. BASIS ------------------------------------------------------------- */
 *{box-sizing:border-box}
@@ -49,7 +49,7 @@ a{color:var(--acc)}img{max-width:100%;display:block}
 .seg button:hover{background:var(--acc2)}.seg button[aria-pressed=true]{background:var(--acc);color:var(--on)}
 .pop label{display:flex;justify-content:space-between;align-items:center;gap:1rem;font-weight:500;margin-bottom:.6rem}
 .pop input[type=range]{width:110px;padding:0;border:0;background:none;accent-color:var(--acc)}.pop input[type=checkbox]{width:auto;accent-color:var(--acc)}
-.topbar,.scrim{display:none}
+.scrim{display:none}
 
 @media(min-width:901px){
  html[data-rail=c] .rail-top{flex-direction:column;justify-content:flex-start;gap:.6rem}
@@ -60,15 +60,16 @@ a{color:var(--acc)}img{max-width:100%;display:block}
  html[data-rail=c] .pop{width:290px}
 }
 @media(max-width:900px){
- .rail{width:min(300px,86vw);transform:translateX(-102%);visibility:hidden;transition:transform var(--t) var(--ease),box-shadow var(--t),visibility 0s var(--t)}
- html[data-nav=open] .rail{transform:none;visibility:visible;box-shadow:12px 0 40px -10px rgba(0,0,0,.35);transition:transform var(--t) var(--ease),box-shadow var(--t),visibility 0s}
+ .rail-top{flex-direction:column;justify-content:flex-start;gap:.6rem}
+ .lab{max-width:0;opacity:0}.l{gap:0}.brand{gap:0}
  .scrim{display:block;position:fixed;inset:0;background:rgba(5,12,9,.5);opacity:0;visibility:hidden;z-index:35;transition:opacity var(--t),visibility 0s var(--t);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
  html[data-nav=open] .scrim{opacity:1;visibility:visible;transition:opacity var(--t),visibility 0s}
  html[data-nav=open] body{overflow:hidden}
- .topbar{display:flex;position:fixed;inset:0 0 auto 0;height:var(--top);padding:env(safe-area-inset-top) 12px 0 max(12px,env(safe-area-inset-left));align-items:center;gap:.7rem;background:var(--surf);border-bottom:1px solid var(--line);z-index:30}
- @supports(background:color-mix(in srgb,red,blue)){.topbar{background:color-mix(in srgb,var(--surf) 88%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}}
- .topbar .brand{font-size:1rem}
- .pop{left:0}
+ html[data-nav=open] .rail{width:min(300px,86vw);box-shadow:12px 0 40px -10px rgba(0,0,0,.35)}
+ html[data-nav=open] .rail-top{flex-direction:row;justify-content:space-between;gap:.5rem}
+ html[data-nav=open] .lab{max-width:190px;opacity:1}
+ html[data-nav=open] .l{gap:.85rem}html[data-nav=open] .brand{gap:.7rem}
+ .pop{left:0;width:min(290px,calc(100vw - 2rem))}
 }
 
 /* 4. ONDERDELEN (knoppen, kaarten, formulieren) ------------------------ */
@@ -131,7 +132,7 @@ main:focus{outline:0}
 .card>.tag{margin:0 0 .6rem}.tag.off{background:transparent;border:1px solid var(--line);color:var(--mute)}.meta .tag{margin-left:0}
 .cv{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,3.2rem);align-items:start}
 .cv h2{font-size:1.5rem}.cvmain .blk+.blk{margin-top:2.4rem}
-.side{position:sticky;top:calc(var(--top) + 1.2rem);display:grid;gap:1.1rem}
+.side{position:sticky;top:calc(var(--top) + 1.2rem);display:grid;grid-template-columns:minmax(0,1fr);gap:1.1rem}.cvmain,.side{min-width:0}
 .side .card{padding:1.2rem 1.3rem}.side h2{font-size:1.15rem;font-family:inherit;margin-bottom:.7rem}.side h3{margin-bottom:.4rem}
 .tl>div{position:relative}.tl>div::before{content:"";position:absolute;left:calc(-1.5rem - 6px);top:.45rem;width:10px;height:10px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px var(--bg)}
 .tl h3{margin:.15rem 0 .4rem}.tl p{margin-bottom:0}
@@ -165,4 +166,4 @@ main:focus{outline:0}
 :root[data-motion=off] *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 :root[data-motion=off].js .rv:not(.in){opacity:1;transform:none}
 .np *,.np *::before{transition:none!important}
-@media print{.rail,.topbar,.scrim{display:none!important}main,footer{margin-left:0}}
+@media print{.rail,.scrim{display:none!important}main,footer{margin-left:0}}

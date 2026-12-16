@@ -1,260 +1,245 @@
 # CLFL website
 
-Static multi-page website (Dutch).
+Portfolio website of a Dutch ICT student (computer technology). Static multi-page site, **in Dutch**: plain HTML, one CSS file, two small JS files. No framework, no external libraries, no trackers.
 
-- `main`: current build (clfl-website test build 1)
-- `Old-website-Build`: previous website, kept for reference
+> **Status (2026-12-16):** steps 1 to 3 of the plan are done and wait for the owner's OK. Many extra rounds were done on request (section 10). **Do not start step 4 without the owner's OK and a step list.**
+> GitHub: `Tenqo/Website-` (currently public). `main` = current build, `Old-website-Build` = the old site, for reference only.
+> This is the **only** README. `ToDoWeb/README.md` just points here.
 
-The full project log from `ToDoWeb/README.md` is included below (the original file stays in `ToDoWeb/`).
+## Contents
+1. [Read this first](#1-read-this-first-for-any-ai) · 2. [Owner's rules](#2-the-owners-rules) · 3. [The site at a glance](#3-the-site-at-a-glance) · 4. [Files](#4-files) · 5. [How to work on it](#5-how-to-work-on-it) · 6. [How things work](#6-how-things-work) · 7. [Content rules](#7-content-rules) · 8. [Open items](#8-open-items-waiting-on-the-owner) · 9. [Plan](#9-plan-and-status) · 10. [Changelog](#10-changelog) · 11. [Old site](#11-old-site-reference) · 12. [Talking to the owner](#12-talking-to-the-owner)
 
 ---
 
-# ToDoWeb — CLFL website: inventarisatie en verbeterplan
+## 1. Read this first (for any AI)
+1. Read sections 2 and 8 before you do anything. **Do not redo a full analysis**; this file already has it.
+2. Do only what the owner asks. Test it. Update this README. Report short.
+3. The menu lives in **one** file: `ToDoWeb/build/sidebar.html`. After changing it (or any page head), run `python3 ToDoWeb/build/build.py`.
+4. After every change run `python3 ToDoWeb/build/check.py`. It must print `PROBLEMS: none`.
+5. After every owner message, hand over: a **new zip** of the folder `clfl-website` (including `ToDoWeb/`) and an **HTML preview artifact** (`single-file.py`).
+6. **Never invent** personal info, experience, qualifications or project details (section 7).
+7. Zip, build and check tools need: Python 3, Pillow, Playwright (Chromium). Demo script also needs python-docx, LibreOffice and poppler.
 
-Status: **stap 1 afgerond. Stap 2 is uitgevoerd op 15-12-2026 en wacht op akkoord van de opdrachtgever (zie §0b). Niet doorgaan met stap 3 zonder akkoord en zonder stappenlijst.** · laatst bijgewerkt: 15-12-2026
-
-> **Voor een volgende AI:** lees eerst §8 (werkwijze, regels, technische notities en logboek). Doe geen nieuwe totaalanalyse; §1 t/m §7 beschrijven de situatie *vóór* stap 2 en blijven als achtergrond staan.
-
-## 0b. STAP 2 — UITGEVOERD (15-12-2026), WACHT OP AKKOORD
-
-> De opdrachtgever vond eerder dat stap 2 niet in de site te zien was; daarom is alles hieronder opnieuw en zichtbaar gebouwd en getest. Wacht op akkoord/feedback.
-
-- [x] **Beter CV (`cv.html`):** kop + knoppen, tijdlijn Opleiding en Werkervaring met volledige teksten uit de oude CV-pagina, zijkolom met Certificaat (T&T Kisters, status Verlopen), Talen, Vaardigheden en Interesses. Tweekoloms op desktop (zijkolom blijft staan bij scrollen), één kolom op telefoon. Schoolnamen (Brandenberg College, Yuverta College Heerlen) komen uit de nieuwe build; de oude site noemde ze niet.
-- [x] **Home-hero:** knop "Bekijk mijn verslagen" is nu **"CV"** (link `cv.html`). Op Home staat de tekst "Bekijk mijn verslagen" niet meer.
-- [x] **Werkplaats + Verslagen = één pagina** (`werkplaats.html`, secties met anker: `#controle`, `#gereedschap`, `#vaardigheden`, `#verslagen`, `#zelf-proberen`). Zijbalk heeft nog maar 6 items (Home, Over mij, CV, Werkplaats, Foto's, Contact) op alle pagina's. `verslagen.html` blijft bestaan als doorverwijspagina naar `werkplaats.html#verslagen`; verslagviewers markeren "Werkplaats" als actief en hun terugknop gaat naar `#verslagen`. Sitemap bijgewerkt. Nieuw op de pagina, uit de oude site: "Mijn ICT-vaardigheden" (5 kaarten), "Zelf proberen" (Word Online, VirtualBox, FreeDOS) en de melding dat het demo's zijn met link naar Contact.
-- [x] **Alle foto's van de oude site:** 16 foto's (de oude galerij had er 16, niet 21 zoals eerder in §4 stond) in 3 categorieën: Techniek en IT (3), Dieren (6), Gebouwen en verkeer (7), met filterknoppen. 8 nieuwe bestanden in `assets/foto/`. `moederbord.jpg` wordt nu gebruikt.
-- [x] **Veel meer info van de oude site:** Over mij uitgebreid (vakgebied ICT-hardware, talen, Naast mijn werk: fotografie/gamen/reizen met Steam-link, stage Relim, eigen project **NumCals** met GitHub-link `Tenqo/NumCals`, certificaat). Alleen tekst uit de oude site gebruikt; niets verzonnen.
-- [x] **QOL:** skip-link "Naar de inhoud" (alle pagina's), knop "Terug naar boven" (lange pagina's), lightbox met vorige/volgende + teller + pijltjestoetsen (foto's en Home-rij), fotofilter, pijltjestoetsen in de Werkplaats-tabs, ankerknoppen op Werkplaats, nieuwe terugknop-icoon in de verslagviewer (was gelijk aan "vorige pagina"), grotere tikdoelen (≥44 px), unieke beschrijving per pagina.
-- [x] **Kleine schermen: geen bovenbalk meer (15-12-2026, na opmerking opdrachtgever).** Onder 900 px staat de zijbalk altijd zichtbaar als smalle icoonstrook (72 px, zelfde menu, zelfde actieve staat). De knop bovenaan de zijbalk klapt hem uit tot de volledige zijbalk met labels (lade over de pagina met donkere sluier; sluiten met dezelfde knop, Esc of tik naast het menu). De `<header class="topbar">` is uit alle pagina's en uit de CSS verwijderd. Inhoud heeft vanaf 900 px en kleiner `margin-left` = zijbalkbreedte. Getest op 320, 390, 600, 820 en 900 px (geen horizontaal scrollen, instellingen-pop-over past). *Aanname:* de opdrachtgever bedoelde "zijbalk blijven tonen i.p.v. bovenbalk" (zijn antwoord was afgekapt). Alternatieven (zwevende menuknop, bovenbalk die wegschuift) zijn niet gebouwd.
-- **Niet gedaan (bewust of later):** zoekfunctie, Steam-pagina, aparte Projecten-pagina (NumCals staat op Over mij), contactformulier-backend (§4 punt 1), statuspagina/404/bedankpagina, cookie-/privacypagina, breadcrumbs, F1/F3 (covers met naam/titelfout), F10 (zijbalk 13× gekopieerd).
-- **Getest (Chromium/Playwright, geen echte toestellen):** 13 pagina's × 7 viewports × licht/donker: geen horizontaal scrollen, geen console- of 404-fouten, zijbalk op elke pagina, geen onderbalk, tikdoelen ≥40 px. Interactie: hero-knop, 6 zijbalkitems, `verslagen.html`-doorverwijzing, ankers, tabs met pijltjes, terug-naar-boven, skip-link, 16 foto's, filter, lightbox (open, volgende, vorige, sluiten, filter-bewust), viewer-terugknop en actief item.
-
-## 0c. AFGEROND (na stap 1, op verzoek van de opdrachtgever; 14-12-2026)
-
-**Demo-verslagen (F2 opgelost):** de site toont en biedt nu alleen ingekorte demo's van de 6 verslagen. Regel van de opdrachtgever: **maximaal 2 hoofdstukken, en per hoofdstuk alleen de eerste 2 onderdelen** (een verslag met 1 hoofdstuk toont de eerste 2 onderdelen). Voorblad, inhoudsopgave, bronvermelding en woordenindex blijven staan; de rode pijlen en kaders zitten in de screenshots zelf en zijn ongewijzigd.
-
-| Verslag | Bewaard | Pagina's (was) |
-|---|---|---|
-| MS-DOS installeren | Hfdst 1 ond. 1-2, Hfdst 2 ond. 1-2 | 8 (24) |
-| Partities maken | Hfdst 1 ond. 1-2, Hfdst 2 ond. 1-2 | 8 (16) |
-| Doom installeren | Hfdst 1 ond. 1-2, Hfdst 2 ond. 1-2 | 6 (18) |
-| Mappen maken | Hfdst 1 ond. 1-2 | 6 (8) |
-| Naam veranderen | Hfdst 1 ond. 1-2 | 6 (10) |
-| Wachtwoord instellen | Hfdst 1 ond. 1-2 | 5 (9) |
-
-- Aangepast: `documenten/ms-dos/*.docx` (nu demo, zelfde bestandsnamen), `assets/img/verslagen/<verslag>/p-NN.jpg` (opnieuw gerenderd, 993×1404), `verslag-*.html` (`data-n` en miniaturen), kaarten in `verslagen.html` en `index.html` (aantal pagina's).
-- Opschoning in de demo's: inhoudsopgave bijgewerkt (verwijderde onderdelen weg, paginanummers kloppen; bij Doom installeren toont de inhoudsopgave alle 4 bewaarde onderdelen: Hfdst 1 ond. 1-2 en Hfdst 2 ond. 1-2), losse lege "1." op de MS-DOS-inhoudsopgavepagina verwijderd, kapotte lege inhoudsopgave ("Geen inhoudsopgavegegevens gevonden") bij Wachtwoord instellen verwijderd, ongebruikte afbeeldingen uit de `.docx` gehaald.
-- **Niet aangepast:** woordenindex en bronvermelding zijn ongewijzigd (kunnen termen bevatten uit weggelaten onderdelen), covers met naam/studentnummer/docent (F1) en cover-titelfouten (F3).
-- **Originelen (volledige verslagen):** staan in de git-geschiedenis, bijv. `git show e5ece8c:documenten/ms-dos/<naam>.docx` en `git show e5ece8c:assets/img/verslagen/<naam>/p-NN.jpg`.
-- **Getest:** alle 6 verslagpagina's openen, alle paginabeelden laden (geen 404), teller klopt (bijv. 5 / 8), kaarten tonen het nieuwe aantal pagina's.
-
-**F11 opgelost:** elke pagina heeft nu een eigen `<meta name="description">` (voorheen 13× dezelfde); Home heeft een beschrijvende titel ("CLFL · ICT en computertechniek").
-
-## 0. Afspraken
-
-| Onderwerp | Afspraak |
+### Where do I change X?
+| I want to change | Go to |
 |---|---|
-| Nieuwe site | `clfl-website.zip` (statische HTML, 13 pagina's) |
-| Oude site | `OldWebsiteClfl.zip` (statische HTML + Cloudflare Worker) |
-| Werkwijze | Eerst inventariseren en plannen, daarna in kleine, afgesproken stappen bouwen |
-| Taal van de site | Nederlands |
-| Basisinstructie | Er is geen apart instructiebestand meegestuurd. Het bericht van de opdrachtgever is als basisinstructie gebruikt. **Graag aanleveren als er meer afspraken zijn.** |
-| `ToDoWeb/README.md` | Bestond nog niet, is nu aangemaakt. Dit is het centrale logboek. |
+| Menu items | `ToDoWeb/build/sidebar.html`, then `build.py` |
+| Text on a page | that page's `.html` (pages are written by hand, no templates) |
+| Colors, radius, spacing | tokens at the top of `assets/style.css` |
+| Photo title, text, category, Instagram link | `data-t`, `data-d`, `data-c`, `data-ig` on the `<img>` (section 6.3) |
+| Instagram profile used when a photo has no own link | `IG_PROFILE` in `assets/app.js` |
+| Add a photo | file in `assets/foto/`, a `<figure>` in `fotografie.html` (with `data-cat` and the data attributes), then `build.py` (adds width and height) |
+| Add a page | copy a page, add it to `sidebar.html`, run `build.py` |
+| Domain (canonical, sitemap) | `"site_url"` in `ToDoWeb/build/config.json`, then `build.py` |
+| 404 page text | `ToDoWeb/build/build.py` (block `# 404`), then run it |
+| Demo reports | `ToDoWeb/build/demo-verslagen.py` (section 6.4) |
 
-## 1. Projectstructuur
+---
 
-### Nieuwe site (`clfl-website`) — 13 HTML-pagina's, 28 MB
-```
-index.html  over.html  cv.html  werkplaats.html  verslagen.html
-fotografie.html  contact.html  sitemap.xml
-verslag-{msdos-installeren, partities-maken, mappen-maken,
-         naam-veranderen, wachtwoord-instellen, doom-installeren}.html
-assets/style.css (10 KB, alles in één bestand)
-assets/app.js (thema, instellingen, lightbox, tabs, paginaovergang)
-assets/viewer.js (documentviewer: zoom, thumbnails, print, fullscreen)
-assets/icon.png (192×192)   assets/foto/ (8 foto's, 2,6 MB)
-assets/img/verslagen/<verslag>/p-NN.jpg (96 pagina-afbeeldingen, 6,7 MB)
-documenten/ms-dos/*.docx (6 volledige Word-verslagen, 22 MB)
-```
-Geen build-stap, geen framework, geen externe bibliotheken. Elke pagina herhaalt zelf de volledige sidebar/header (geen include).
+## 2. The owner's rules
+These apply to every step.
+1. **Only the sidebar is navigation, on every device.** Never a top bar or bottom bar. Small screens use the same sidebar (section 6.1).
+2. **Always light by default, no flashes** (epilepsy safe). Dark mode only if the visitor picks it. Animations are small and slow, never blinking or fast.
+3. Fully responsive: iPhone, Android, iPad, tablets, laptop, desktop. Same look and functions everywhere.
+4. Keep existing info and features. **Do not invent** anything personal.
+5. **Reports: demo versions only** (max 2 chapters, first 2 parts of each). Never publish the full reports.
+6. Work step by step: README first, one step, test, update README, short report, **wait for OK**.
+7. After every message: new zip (with `ToDoWeb/`) and a preview artifact.
+8. `ToDoWeb/` and `README.md` must **not** go to the live server (internal notes). `.htaccess` blocks both on STRATO; on Cloudflare Pages or Netlify just don't upload them.
+9. The site language is Dutch. Chat with the owner is English (sometimes Dutch).
 
-### Oude site (`OldWebsiteClfl`) — ± 40 pagina's
-- Pagina's: index, over, cv, ervaring, projecten, werkplaats (+ vaardigheden, zelf-proberen, demo's), fotografie, contact, bedankt, steam, zoeken, status, maintenance, info, persoonlijke-website, github-style-preview.
-- `assets/components/` (CSS per component), `assets/responsive/{desktop,tablet,mobile}.css`, `assets/shared/` (gehashte CSS/JS), `assets/vendor/{jszip,docx-preview}`.
-- `cloudflare/_worker.js`: contactformulier (Resend e-mail, rate-limit via KV, validatie), Steam-API (`/api/steam/*`), beveiligingsheaders, onderhoudsmodus.
-- `documenten/ms-dos/` (volledige verslagen) en `documenten/ms-dos/demo/` (ingekorte versies + 1 pdf).
-- Foto's: 21 bestanden (dieren 6, gebouwen 7, techniek 3, e-mailafbeeldingen 4, merk 2).
-- Bevat ook oude rommel: `*.tmp.png`, vier verschillende `shared-style-*.css`-versies, legacy worker, `github-style-preview.html`.
+---
 
-## 2. Inventarisatie nieuwe site
+## 3. The site at a glance
+13 pages + a generated 404. Sidebar items (same on all pages): Home, Over mij, CV, Werkplaats, Foto's, Contact.
 
-### 2.1 Pagina's en functionaliteiten
-| Pagina | Inhoud | Functie |
+| Page | What is on it |
+|---|---|
+| `index.html` Home | Hero (buttons incl. "CV"), "Wat ik oefen" (5 cards), "Mijn MS-DOS-verslagen" (4 of the 6), "Onderweg met de camera" (7 photos), "In het kort", "Ontdek de site" (5 cards), closing block with contact and CV |
+| `over.html` Over mij | Who I am, field (ICT hardware), languages, outside work (photography, gaming, travel), internship Relim, own project NumCals (GitHub `Tenqo/NumCals`), certificate |
+| `cv.html` CV | Timeline Opleiding and Werkervaring; side column with certificate (status: expired), languages, skills, interests. Print-friendly (Ctrl/Cmd+P) |
+| `werkplaats.html` Werkplaats | Five check tabs (Beeld, Geluid, Netwerk, Updates, Opslag) + cards, tools, skills (5 cards), all 6 reports, "Zelf proberen" (Word Online, VirtualBox, FreeDOS). Anchors: `#controle #gereedschap #vaardigheden #verslagen #zelf-proberen` |
+| `fotografie.html` Foto's | 16 photos, 3 categories with filter: Techniek en IT (3), Dieren (6), Gebouwen en verkeer (7). Lightbox with caption and Instagram button |
+| `contact.html` Contact | 3 cards + form (name, e-mail, reason, message, honeypot). **No backend yet** (section 8) |
+| `verslag-<name>.html` (6) | Document viewer for one demo report |
+| `verslagen.html` | Only a redirect to `werkplaats.html#verslagen` |
+| `404.html` | Generated by `build.py`, `noindex`, same sidebar, big 404, buttons to Home and Contact |
+
+The six reports (demo versions):
+
+| Name (file) | Pages | Kept parts |
 |---|---|---|
-| Home | Hero "Ik werk graag met computers", 3 chips, nep-DOS-venster, 6 verslagkaarten, fotorij (7 foto's) | Carrousel met pijlen, lightbox |
-| Over mij | Korte tekst, 3 "wat ik graag doe"-blokken | — |
-| CV | Tijdlijn: stage Relim, Jumbo, opleiding ICT (sept 2026–heden), vmbo Brandenberg, vmbo Yuverta | — |
-| Werkplaats | Tabs Beeld/Geluid/Netwerk/Updates/Opslag + 3 gereedschapskaarten | Tabs wisselen één tekstregel |
-| Verslagen | Overzicht van 6 MS-DOS-verslagen | Kaarten naar viewer |
-| 6× verslag | Paginaviewer: vorige/volgende, paginanummer, zoom 50–300%, passen op breedte/hoogte, doorlopend lezen, thumbnails, fullscreen, print, Word-download, sneltoetsen, swipe, onthoudt laatste pagina | Sterkste onderdeel van de site |
-| Foto's | 7 foto's in horizontale rij | Lightbox |
-| Contact | Formulier (naam, e-mail, onderwerp, bericht, honeypot) | Post naar `/api/contact` |
-| Overal | Instellingen: licht/donker/auto, tekstgrootte (90–130%), minder beweging | Opslag in localStorage |
+| `msdos-installeren` | 8 | ch. 1 parts 1-2, ch. 2 parts 1-2 |
+| `partities-maken` | 8 | ch. 1 parts 1-2, ch. 2 parts 1-2 |
+| `doom-installeren` | 6 | ch. 1 parts 1-2, ch. 2 parts 1-2 |
+| `mappen-maken` | 6 | ch. 1 parts 1-2 |
+| `naam-veranderen` | 6 | ch. 1 parts 1-2 |
+| `wachtwoord-instellen` | 6 | ch. 1 parts 1-2 |
 
-### 2.2 Navigatie en sidebar
-- Desktop (>900 px): vaste linkerzijbalk van 248 px met logo, 7 items (Home, Over mij, CV, Werkplaats, Verslagen, Foto's, Contact) met icoon, actieve staat in groen, instellingen-knop onderaan.
-- ≤ 900 px: sidebar wordt een **onderbalk** met iconen + labels (ook op tablets).
-- Verslagpagina's tonen de sidebar óók, naast een eigen werkbalk.
-- Paginawissel met korte fade (180 ms) via JS; werkt via `window.__nav` of gewone link.
-- Geen zoekfunctie, geen breadcrumbs, geen "terug naar boven", geen footer-navigatie.
+Viewer features: previous/next, page number, zoom 50 to 300%, fit width/height, continuous reading, thumbnails, fullscreen, print, Word download, keyboard shortcuts, swipe, remembers the last page.
 
-### 2.3 Vormgeving
-- **Kleur:** lichtgroen (`#f3f8f5`) met donkergroen accent `#0b7a52`; donker thema `#0c1a14` met `#4fd69c`. Verslagpagina's zijn blauw (Word-omslag). Frisse, rustige uitstraling.
-- **Typografie:** koppen Georgia (serif), tekst Segoe UI/systeemfont; code in monospace. Geen webfonts, dus snel maar generiek.
-- **Beeld:** weinig eigen merkbeeld; icoon 192 px; vrijwel geen illustraties behalve het DOS-venster. Foto's in vierkant/staand uitgesneden.
-- **Oude site ter vergelijking:** donkergroen met limoengroene accenten (`#a6ff4d`), serif-koppen met schuine accentwoorden, wordmark-logo, techniek-illustratie, zoekbalk en thema-/instellingenknoppen rechtsboven. Veel karakter, maar zwaar (aparte CSS per component, 4 gedupliceerde stijlbestanden).
+---
 
-### 2.4 Projecten, documenten, verslagen, persoonlijke info
-- **Verslagen (6):** MS-DOS installeren (24 p.), Partities maken (16), Mappen maken (8), Naam veranderen (10), Wachtwoord instellen (9), Doom installeren (18). Elk als paginabeelden + volledig `.docx`.
-- **Projecten:** NumCals (Flutter-rekenmachine, GitHub Tenqo/NumCals) en Steam-bibliotheek stonden op de **oude** site; ze ontbreken nu volledig.
-- **Persoonlijk:** werkgevers/opleidingen/periodes op CV; certificaat "Kleine blusmiddelen" (verlopen 7-5-2026), talen en vaardigheden stonden op de oude Over/CV-pagina en ontbreken nu.
-- **Gevoelig:** alle verslag-omslagen (in de paginabeelden én de `.docx`) tonen **volledige naam, studentnummer en naam van de docent** met datum. Dat staat nu publiek.
+## 4. Files
+```
+index, over, cv, werkplaats, fotografie, contact .html     hand-written pages
+verslag-<name>.html (6)    verslagen.html (redirect)    404.html (generated)
+assets/style.css           all styling, 7 numbered sections, tokens at the top
+assets/app.js              theme, sidebar, settings, lightbox, tabs, filter, reveal, contact form, photo columns
+assets/viewer.js           the report viewer (only on verslag pages)
+assets/icon.png            logo (192 px)
+assets/foto/               16 photos
+assets/img/verslagen/<name>/p-NN.jpg    report pages as images (1654x2339, 200 dpi)
+documenten/ms-dos/<name>.docx           the 6 demo Word files (download buttons)
+robots.txt  sitemap.xml  _headers (Cloudflare/Netlify)  .htaccess (STRATO)
+ToDoWeb/build/             tools (section 5), never upload
+ToDoWeb/README.md          pointer to this file
+```
+About 20 MB. No build step is needed to *run* the site; the tools only keep the pages consistent.
 
-### 2.5 Werking per apparaat (gemeten in Chromium: 1440×900, 820×1180, 390×844)
-| Controle | Desktop | Tablet | Mobiel |
-|---|---|---|---|
-| Horizontaal scrollen | geen | geen | geen |
-| Console-/laadfouten | geen | geen | geen |
-| Aanraakdoelen < 40 px | geen | geen | geen |
-| Navigatie | zijbalk | onderbalk | onderbalk |
-| Aandachtspunt | — | zijbalk had hier kunnen blijven (820 px is breed genoeg) | labels "Werkplaats" en "Verslagen" lopen in elkaar |
-Verder ziet het er netjes uit; de verslagviewer werkt goed met swipe en pinch.
+---
 
-## 3. Wat werkt goed
-- Zeer snelle, lichte statische site; geen trackers, geen externe scripts.
-- Documentviewer is volwaardig (zoom, thumbnails, print, sneltoetsen, laatste pagina onthouden).
-- Thema, tekstgrootte en "minder beweging" (toegankelijkheid), `prefers-reduced-motion` gerespecteerd.
-- Schone, consistente structuur en goede semantiek (`aria-current`, `aria-label`, alt-teksten, focus-stijlen).
-- Responsief zonder horizontaal scrollen; safe-area-insets voor iPhone.
-- Rustige kleur, goede leesbaarheid.
+## 5. How to work on it
+Run everything from the site root (the folder with `index.html`).
 
-## 4. Wat ontbreekt (t.o.v. oude site en een complete portfolio) — stand na stap 1
-1. **Contactformulier werkt niet lokaal/zonder backend:** post naar `/api/contact`, maar `_worker.js` zit niet in de nieuwe zip; geen verzendfeedback, geen foutmelding, geen bedankpagina. Zichtbare ontwikkeltekst "Het formulier werkt op de echte website (STRATO en Cloudflare)".
-2. **Projecten/NumCals** en **Steam** zijn verdwenen. *(NumCals staat sinds stap 2 op Over mij; Steam-pagina nog niet.)*
-3. ~~**Over mij/CV zijn uitgekleed:**~~ *(opgelost in stap 2)* certificaat, talen, vaardigheden, omschrijvingen per baan/stage ontbreken.
-4. ~~**Werkplaats is dun:**~~ *(opgelost in stap 2; samengevoegd met Verslagen)* vijf tabs met één zin; de oude pagina "ICT-vaardigheden" (koppeling met kwalificatiedossier ICT-medewerker) is weg.
-5. ~~**Fotografie:** 8 van 21 foto's;~~ *(opgelost in stap 2: alle 16 foto's van de oude site staan erop)* Oude tekst: geen categorieën (techniek, dieren, gebouwen); `moederbord.jpg` staat in de map maar wordt nergens gebruikt; ontbrekend: makaak, dier-in-het-groen, otter-zwemmen, straatbeeld, straat-in-de-stad, gebouwen-en-lucht, besturingskast, industriële installatie.
-6. **Zoeken, statuspagina, onderhoudspagina, bedankpagina, 404** ontbreken.
-7. **Cookie-/privacyinformatie** ontbreekt (oude site had consent-component). Er is geen privacyverklaring, terwijl er een contactformulier is.
-8. **SEO/meta:** geen `canonical`, Open Graph, `robots.txt`; sitemap gebruikt relatieve URL's (`/index.html`), ongeldig volgens de standaard; verslagpagina's niet in sitemap.
-9. **Beveiligingsheaders** (Worker van oude site) zijn niet meegenomen.
-10. Logo/wordmark van de oude site (768 px) vervangen door klein icoon van 192 px.
+| Command | What it does |
+|---|---|
+| `python3 ToDoWeb/build/build.py` | Copies `sidebar.html` into every page and sets the active link; writes the managed head blocks (`<!--theme-->`, `<!--seo-->`); adds `width`/`height` to local images; regenerates `404.html` and `robots.txt`; writes `sitemap.xml` only when `site_url` is set. Safe to run many times. |
+| `python3 ToDoWeb/build/check.py` | Opens every page at 320, 390, 820, 1180, 1440 px: sideways scroll, console errors, failed requests, sidebar present, no top/bottom bar. Also tests the lightbox on all photos at 3 sizes. Must say `PROBLEMS: none`. |
+| `python3 ToDoWeb/build/single-file.py out.html [quality]` | Whole site as **one** HTML file (images embedded, navigation via `#home`, `#cv`, `#verslag-...`). For the preview artifact. Default JPEG quality 80, about 11 MB. The artifact limit is 16 MB, so pass `70` if it grows. In this version the Word downloads and the contact form do not work (no server). |
+| `python3 ToDoWeb/build/demo-verslagen.py <originals> <out>` | Rebuilds the demo reports from the full `.docx` files (section 6.4). |
+| `python3 ToDoWeb/build/redact.py` | Removes student name, student number, teacher and classmate names and the cover date in the report images and `.docx` files (section 6.4). Needs Tesseract and lxml. |
 
-## 4b. Fouten en risico's gevonden (F2 en F11 zijn opgelost en hier verwijderd, zie §0c)
-| # | Ernst | Bevinding |
+**Delivering:** `cp -r` the folder to `clfl-website`, remove `.git`, `zip -r clfl-website.zip clfl-website`. Publish the `single-file.py` output as the artifact (update the existing artifact, do not make a new one each time).
+
+**Testing:** done with Chromium (Playwright). There are **no real-device tests**. Say so when you report.
+
+**Deploying:** upload everything except `ToDoWeb/` and `README.md`. STRATO uses `.htaccess` (404 page, security headers, caching, blocks `/ToDoWeb` and `/README.md`). Cloudflare Pages/Netlify use `_headers` and `404.html`. Not tested on a real server. No CSP header is set on purpose (could block inline scripts and styles without a server test).
+
+---
+
+## 6. How things work
+
+### 6.1 Sidebar
+- One source: `ToDoWeb/build/sidebar.html`. Active page = `aria-current=page` on the link (report pages mark "Werkplaats").
+- **Desktop (>900 px):** fixed, 264 px; collapses to a 72 px icon strip with the button top right (remembered in `clfl-rail`).
+- **Small screens (<=900 px):** three states: icon strip (72 px) → tap the button → wide menu over the page with a dark scrim → tap again → **fully hidden** (content uses the full width). A small edge on the left brings it back (tap, hover, keyboard, or swipe from the left edge). Esc or tapping outside closes the wide menu back to the strip. Hidden state is remembered in `clfl-nav` = `h` and is correct from the first paint.
+- Settings button (gear) at the bottom opens a pop-over: theme (Licht/Donker), text size 90 to 130%, less motion, "Standaard herstellen".
+
+### 6.2 Theme and no flashes
+- Default is **light**. There is no "Auto". Dark only if the visitor picks it (`clfl-theme` = `dark`). A stored old "auto" counts as light.
+- `build.py` writes a `<!--theme-->` block at the start of every `<head>`: `meta color-scheme`, an inline background and the theme script, **before** the stylesheet. So the first paint is never dark, even with a dark phone and a slow connection. Do not remove it.
+- Page entrance fade starts at 60% (not 0%). Class `np` on `<html>` switches transitions off for the first frames. `prefers-reduced-motion` and the "Minder beweging" switch turn motion off.
+
+### 6.3 Photos and lightbox
+- Photos: `assets/foto/`. Gallery columns are balanced by `app.js` so all columns end at the same height; photos are never cropped. Home: swipe row on phones (<640 px), column grid above.
+- Click a photo → lightbox: previous/next, counter, arrow keys, swipe, Esc. Under the photo is a caption panel: category, title, description, then the counter and the Instagram button.
+- Every photo `<img>` carries:
+  - `data-c` category, `data-t` title, `data-d` description (no `data-t` → falls back to `alt`)
+  - `data-ig` link to that photo's Instagram post (`https://www.instagram.com/p/...`). **Empty for now**, so every photo links to the profile in `IG_PROFILE` (`https://www.instagram.com/niet.colm/`, given by the owner). Only `instagram.com` links are accepted; if nothing is set the button hides.
+- The Instagram link opens with `window.open` in a new tab. Instagram refuses to load inside another page (that is why it fails inside the preview artifact; on the real site it works).
+- Each photo has a short, professional title (`data-t`) and one short quote line (`data-d`, shown in italics between quote marks). Keep titles to 2 to 4 words and the quote to one short line. They were **written by an AI from what is visible in each photo**, without place names or species that are not clearly visible. The owner should check them.
+
+### 6.4 Reports and the demo rule
+- Rule: max 2 chapters; per chapter only the first 2 parts. Cover, table of contents, sources and word index stay. Red arrows and boxes are part of the screenshots.
+- `demo-verslagen.py` does it: removes the other parts from the `.docx`, fixes the table of contents (entries and page numbers), removes unused images, renders PDF (LibreOffice) and JPEGs (200 dpi). `wachtwoord-instellen` had a broken empty contents page; the script builds a real one.
+- After running: copy the `.docx` to `documenten/ms-dos/`, the JPEGs to `assets/img/verslagen/<name>/`, then update `data-n`, the thumbnails and the "N pagina's" text in `verslag-<name>.html`, `werkplaats.html` and `index.html`.
+- The full originals are not in the repo: git history (`git show e5ece8c:documenten/ms-dos/<name>.docx`) or ask the owner.
+
+- **Privacy:** no student name, student number, teacher or classmate names in the reports. After rebuilding demo reports, copy them in (step above), then run `redact.py` and **look at every page**. It finds names by text recognition with a fixed list (`PAT` in the script), so add new names there.
+
+### 6.5 Contact form
+Validation before sending, button shows "Versturen…" and is disabled, status message under the button (read by screen readers), draft (name, e-mail, reason, message) kept on the device in `clfl-concept` until sent. Without JavaScript it is a plain form. It posts to `/api/contact`, which **does not exist yet**: the visitor sees an error message and nothing is lost. The old site had a Cloudflare Worker (Resend e-mail, KV rate limit, validation) in branch `Old-website-Build`, file `cloudflare/_worker.js`.
+
+### 6.6 Accessibility and extras
+Skip link ("Naar de inhoud"), back-to-top button, 44 px tap targets, focus rings, arrow keys in tabs, external links announce "(opent in een nieuw tabblad)", print stylesheet (hides sidebar and buttons), unique `<title>` and description per page, `decoding="async"` on lazy images.
+
+### 6.7 Grids
+Card grids use `.grid.g3/.g4/.g5/.g6` (match the number of cards) so the last row is never half empty: 1 column <560 px, 2 columns 560 to 899 px, 3 columns from 900 px, Home 4 from 1380 px.
+
+### 6.8 Look
+Light green `#f3f8f5`, accent `#0b7a52`; dark `#11221b` with `#4fd69c`. Headings Georgia (serif), text system font, no web fonts. Radius 18/12 px, content column max 1120 px.
+
+### 6.9 localStorage keys
+| Key | Meaning |
+|---|---|
+| `clfl-theme` | `dark` if the visitor chose dark, otherwise light |
+| `clfl-rail` | desktop sidebar collapsed (`c`) or expanded (`e`) |
+| `clfl-nav` | small screens: `h` = hidden |
+| `fs` | text size (90 to 130) |
+| `mo` | less motion on/off |
+| `clfl-concept` | unsent contact form draft |
+| `pg-<report>` and others in `viewer.js` | last page, view mode of the report viewer |
+
+---
+
+## 7. Content rules
+- All text comes from: the first new build, the old site (branch `Old-website-Build`), or the owner. Where something was added, it was copied from the old site.
+- CV schools "Brandenberg College" and "Yuverta College Heerlen" come from the new build; the old site did not name them.
+- Photo captions are AI descriptions of what is visible (section 6.3).
+- Not on the site on purpose or not yet: search, Steam page, separate Projects page (NumCals is on Over mij), status/maintenance/thank-you pages, cookie or privacy page, breadcrumbs.
+
+---
+
+## 8. Open items (waiting on the owner)
+| # | Item | Notes |
 |---|---|---|
-| F1 | **Hoog (privacy)** | Naam, studentnummer en docent staan publiek op alle omslagen (afbeeldingen + `.docx`). |
-| F3 | Middel (inhoud) | Omslag van "Mappen maken" heet *Msdos Naam Veranderen*; omslag van "Naam veranderen" heet *Bewerken Msdos*; "Partitie s Maken" (typfout); "Simpel en invoudig" (typfout). Titel op de site komt dus niet overeen met het document. |
-| F4 | Middel | Omslagbox met gegevens in "Mappen maken"/"Wachtwoord" wordt afgesneden (tekst onleesbaar). |
-| F5 | Middel | Oud en nieuw `.docx` verschillen (andere bestanden); onduidelijk welke de definitieve versie is. |
-| F6 | Laag | CV-data (vmbo tot mei 2026, diploma juli 2026, opleiding vanaf sept 2026, stage april 2025, Jumbo tot sept 2025) kort laten controleren; de oude site noemt Jumbo ook als "zomers 2024 en 2025". |
-| F7 | Laag | Mobiele onderbalk: labels overlappen; 7 items op 390 px is krap. |
-| F8 | Laag | Foto's alleen via horizontaal scrollen; geen raster, geen bijschriften, geen locatie/datum. |
-| F9 | Laag | Foto's 1400 px zonder `srcset`; verslagafbeeldingen kunnen als WebP/AVIF kleiner. |
-| F10 | Laag | Sidebar is in elke pagina gekopieerd: een menu-wijziging moet 13× gedaan worden. |
+| 1 | **Old files with names still online** | Removed in this build (see changelog). The old images and `.docx` are still in the GitHub history and `Old-website-Build` may have them too. Make the repo private or remove them from history. Replace the files on any server where the old ones were uploaded. |
+| 2 | **Wrong cover titles (F3, F4)** | "Mappen maken" cover says *Msdos Naam Veranderen*; "Naam veranderen" says *Bewerken Msdos*; typos "Partitie s Maken", "Simpel en invoudig"; the info box on two covers is cut off. |
+| 3 | **Domain** | Needed for `canonical`, `og:url`, a valid absolute `sitemap.xml` (the current one is relative, so invalid). Fill `site_url` in `config.json`, run `build.py`. |
+| 4 | **Contact backend** | `/api/contact` does not exist (section 6.5). Where should it run (Cloudflare Worker + Resend as before)? Which fields? |
+| 5 | **Instagram links per photo** | `data-ig` is empty; all photos go to the profile. |
+| 6 | **Photo captions** | Owner to check the AI-written texts. |
+| 7 | **GitHub** | The repo is public and contains `ToDoWeb/` and this README (internal notes). Make it private or remove those. `main` may be behind the latest zip: put the zip on `main`. |
+| 8 | **Server test** | 404 page, `.htaccess` and `_headers` are untested on the real hosting. |
+| 9 | **CV dates (F6)** | Check once: vmbo until May 2026, diploma July 2026, ICT study from Sept 2026, internship April 2025, Jumbo until Sept 2025 (old site said "summers 2024 and 2025"). |
+| 10 | **Old questions** | Keep the light green style or bring back the dark lime one? Steam and Projects back? Certificate "Kleine blusmiddelen" (expired 7-5-2026) shown as expired (current) or removed? The owner also said there are six steps but never sent the list for steps 3 to 6. |
+| 11 | **Two versions of the Word files (F5)** | Old and new `.docx` differed; unclear which is final. |
 
-## 5. Verbeterplan (volgende stappen)
+---
 
-**Stap 2 — Besluiten en inhoud (geen code)**
-1. Antwoorden vastleggen op de vragen in §6.
-2. Inhoud per pagina definitief maken (teksten uit oude Over/CV/Ervaring/Projecten overnemen waar het nog klopt).
-3. Titels van verslagen en omslagen rechtzetten (F3) en omslagen anonimiseren of vervangen (F1).
+## 9. Plan and status
+Done, waiting for formal OK: step 1 (inventory), step 2 (content, navigation), step 3 (foundation: one sidebar source, SEO tags, robots, 404). Provisional plan for the rest (until the owner sends the real list):
+- **Step 4** navigation and responsive polish: breadcrumb or back link in reports.
+- **Step 5** restore content: Projects page (NumCals), maybe Steam.
+- **Step 6** contact and safety: working form, privacy statement, security headers on the real server.
+- **Step 7** look: choose identity, self-hosted web font, WebP/AVIF and `srcset`, Lighthouse above 95.
+- **Step 8** final check: real phones and tablets, keyboard, screen reader, 200% zoom, links, downloads, go live.
 
-**Stap 3 — Fundament**
-4. Gedeelde onderdelen (sidebar, footer, head) op één plek beheren (bijv. kleine include/buildscript of JS-injectie); doel: één menu-bron.
-5. `style.css` opsplitsen in tokens/layout/componenten of netjes documenteren; CSS-variabelen houden.
-6. `robots.txt`, geldige absolute sitemap, canonical, Open Graph, unieke titels/descriptions, 404-pagina.
+---
 
-**Stap 4 — Navigatie en responsive**
-7. ~~Tablet/mobiel aparte navigatie~~ **Vervallen door nieuwe afspraak (zie §8):** de zijbalk is overal de enige navigatie. *(Alleen in code aanwezig; stap 2 is niet goedgekeurd, zie §0b.)*
-8. Skip-link, duidelijke actieve staat, breadcrumb in verslagen, terugknop naar overzicht.
+## 10. Changelog
+All rounds happened between 2026-12-14 and 2026-12-16. Newest first.
 
-**Stap 5 — Inhoud herstellen**
-9. Projecten-pagina (NumCals, met statische info; GitHub-gegevens optioneel).
-10. CV en Over mij aanvullen (certificaat, talen, vaardigheden, korte omschrijving per stage/baan).
-11. Werkplaats uitbreiden (controlelijst per onderdeel, vaardighedenpagina).
-12. Fotografie: categorieën, raster, bijschrift, lightbox met toetsenbord, alle gewenste foto's.
+- **Projects page:** new `projecten.html` (NumCals, screenshots from its repo, GitHub card), also on Home. License corrected to AGPL-3.0. Previous/next buttons at the bottom of main pages (`app.js`). GitHub card has a letter instead of the profile photo.
+- **Dark mode reverted:** back to the original colors, backgrounds only slightly lighter. Replaces the softer version below.
+- **Text removed, not barred:** name, student number, teacher and classmate names and the cover date are gone from images and `.docx` (no grey bars or block characters). Replaces the earlier bar version.
+- **Softer dark mode:** lighter, greener colors; DOS window has its own border in dark mode.
+- **Opening from disk:** `404.html` only sets its base path on a server. Always hand over the **full** site zip: a changed-files zip on its own shows broken report pages.
+- **404 fits one screen:** no scrolling at 320 to 1920 px wide (tested in Chromium); the DOS window hides when the screen is under 700 px high. Preview has no extra buttons; open the 404 with `#404`.
+- **404 cards removed:** the "Of kies een pagina" block is gone and `404-cards.html` is no longer used.
+- **404 redesign:** big centered "404", text that the page is unavailable or moved, small DOS window like on Home, buttons centered. Text lives in `build.py`, styling at the end of `style.css`.
+- **Names covered in all 6 reports (2026-12-16):** student name, student number and teacher on the covers; teacher and classmate names (and the classmate's number) in the source lists. Page images got grey bars (11 pages), `.docx` files got block characters. Also removed: personal links (mail and school SharePoint) and author info in the Word file properties. New tool `redact.py`. `check.py` passed; Word files checked in LibreOffice only, not in Microsoft Word.
+- **Photo titles and quotes:** all 16 titles rewritten shorter and more professional (e.g. "Op verkenning", "Otter op de rug", "Plein in het zonlicht"), the long description became one short quote line.
+- **Photo lightbox redesign:** caption panel (category, title, text), calmer Instagram button (small rounded rectangle with text, not a big circle), darker blurred backdrop, soft photo shadow, gentle crossfade. Instagram profile set as fallback link. Tested on all 16 photos at 1280, 390 and 360 px.
+- **Tools and docs:** README rewritten into one file; new `check.py` and `demo-verslagen.py`; `single-file.py` JPEG quality raised from 58 to 80; `build.py` then kept the 404 cards (they used to be lost on every run); `.htaccess` also hides `README.md`.
+- **Fill-in round:** Home sections ("In het kort", "Ontdek de site", closing block), all five Werkplaats checks as cards, Contact cards, 404 cards, photo columns of equal height.
+- **Refresh round:** `width`/`height` on images (no layout jumps), `_headers` and `.htaccess`, `maxlength` on the contact form.
+- **QOL round:** contact form checks and draft saving, "Standaard herstellen", swipe lightbox with preloading, external link notice, print style, equal grid rows, photos no longer cropped (iPad), sidebar three states on small screens, one-file build.
+- **Light default and no flashes**, softer page entrance, new calm animations.
+- **Demo reports redone** from the real `.docx` files at 200 dpi; Home trimmed to 4 reports and gained "Wat ik oefen".
+- **Step 3:** one sidebar source (`sidebar.html` + `build.py`), Open Graph tags, `robots.txt`, `404.html`.
+- **Step 2:** better CV, Werkplaats and Verslagen merged into one page, all 16 photos with filter, much more info from the old site, skip link, back-to-top, lightbox, no top bar (sidebar only).
+- **Demo reports + unique descriptions** (before step 2), **step 1** inventory.
 
-**Stap 6 — Contact en veiligheid**
-13. Formulier werkend maken (Worker/Resend uit oude site hergebruiken of vervangen), met validatie, laadstatus, succes- en foutmelding, bedankpagina.
-14. Privacyverklaring + eventueel cookiemelding (alleen nodig als er trackers komen).
-15. Beveiligingsheaders en rate-limiting overnemen.
+---
 
-**Stap 7 — Vormgeving verfijnen**
-16. Eigen identiteit kiezen (zie vraag 3): nieuwe frisse stijl behouden of oude donkergroen/limoen terugbrengen; logo/wordmark in hoge resolutie.
-17. Typografie: eigen webfont (self-hosted) overwegen; consistente schaal.
-18. Prestaties: WebP/AVIF, `srcset`, lazy loading controleren, Lighthouse > 95.
+## 11. Old site reference
+Branch `Old-website-Build` (about 40 pages): extra pages for experience, projects, Steam, search, status, maintenance, thank-you; components CSS per part; `cloudflare/_worker.js` (contact via Resend, rate limit via KV, Steam API, security headers, maintenance mode); 21 photos (16 are used now); dark green with lime accent, serif headings with slanted accent words. It also holds old clutter (`*.tmp.png`, four `shared-style-*.css` versions, a legacy worker). Use it as a source of text and ideas, not as code to copy.
 
-**Stap 8 — Controle**
-19. Test op echte telefoon/tablet, toetsenbordbediening, schermlezer, donker thema, 200% zoom.
-20. Controle links, afbeeldingen, downloads; oplevering en implementatie op STRATO/Cloudflare.
+Other findings from step 1 (still true): foto's have no `srcset`; report images could be WebP/AVIF; there is no privacy statement although there is a contact form.
 
-## 6. Open vragen voor de opdrachtgever
-1. ~~Volledige verslagen openbaar?~~ **Beantwoord:** alleen demo-versies (ingekort) op de site, zie §0c.
-2. **Persoonsgegevens op omslagen:** anonimiseren (alleen voornaam of initialen) of bewust zichtbaar laten?
-3. **Stijl:** nieuwe lichtgroene stijl behouden, de oude donkere limoenstijl terugbrengen, of mengen?
-4. **Projecten en Steam:** terug op de site? Alleen NumCals, ook Steam?
-5. **Fotografie:** welke foto's zijn definitief (alle 21 of de huidige 8)? Bijschriften/locaties gewenst?
-6. **Contactformulier:** gewenste velden (oude site: aanspreekvorm, naam optioneel, e-mail of 06-nummer, reden) en waar draait het (Cloudflare Worker + Resend)?
-7. **Certificaat "Kleine blusmiddelen"** (verlopen): tonen als "verlopen" of weglaten?
-8. **Basisinstructie:** is er een apart document met aanvullende afspraken dat nog moet worden aangeleverd?
+---
 
-## 7. Werkzaamheden — status
-- [x] Zips uitgepakt en gelezen (nieuwe en oude site)
-- [x] Pagina's, navigatie, vormgeving, verslagen en persoonlijke info geïnventariseerd
-- [x] Desktop-, tablet- en mobielcontrole uitgevoerd (screenshots + metingen)
-- [x] `ToDoWeb/README.md` aangemaakt
-- [x] Stap 2 — uitgevoerd 15-12-2026, wacht op akkoord (zie §0b)
-- [ ] Antwoorden op §6
-- [ ] Stap 3 en verder — wachten op akkoord en stappenlijst
-
-
-## 8. Werkwijze, regels en logboek
-
-> Repo: GitHub `Tenqo/Website-` (privé). Branch `main` = huidige build; branch `Old-website-Build` = oude site ter referentie. De root-`README.md` bevat een kopie van dit bestand: werk beide bij.
-
-### 8.1 Afspraken van de opdrachtgever (gelden voor alle stappen)
-1. Elke stap: eerst deze README lezen, **geen** nieuwe totaalanalyse, alleen de huidige stap doen, testen, README bijwerken, kort rapporteren en **wachten op akkoord**.
-2. **Alleen de zijbalk is navigatie, op elk apparaat.** Nooit een onderbalk of ander mobiel menu. Op kleine schermen mag dezelfde zijbalk inklappen of via een menu-icoon openen; zelfde structuur.
-3. Volledig responsive: iPhone, Android-telefoon, iPad, Android-/andere tablets, desktop en laptop. Zelfde visuele identiteit en functionaliteit.
-4. Bestaande functionaliteit en informatie behouden. **Geen** persoonlijke info, ervaring, kwalificaties of projectdetails verzinnen.
-5. Na elk bericht een zip van de map `clfl-website` (inclusief `ToDoWeb/`) aanleveren.
-6. `ToDoWeb/` staat bewust in `clfl-website/` zodat één map genoeg is bij een AI-wissel. **Niet uploaden naar de live server** (bevat interne bevindingen).
-7. Staptelling: stap 1 = inventarisatie, stap 2 = ontwerp, navigatie en inhoud, **uitgevoerd, wacht op akkoord** (zie §0b). De opdrachtgever noemde zes stappen maar de lijst voor stap 3 t/m 6 is nog **niet aangeleverd**; de voorlopige indeling in §5 geldt tot die er is.
-
-### 8.2 Technische notities (huidige stand van de code; niet goedgekeurd door de opdrachtgever)
-**Bestanden:** `assets/style.css` (secties 1 tokens · 2 basis · 3 sidebar · 4 onderdelen · 5 pagina's · 6 viewer · 7 responsive), `assets/app.js` (thema, zijbalk, instellingen, lightbox, tabs, reveal), `assets/viewer.js` (ongewijzigd).
-
-**Zijbalk-markup** staat nog in alle 13 pagina's (zelfde blok: `.topbar`, `.scrim`, `aside#rail`). Wijzig je het menu, pas het dan in alle pagina's aan (fundament-stap kan dit centraliseren). Actieve pagina = `aria-current=page` op `a.l`; verslagpagina's markeren "Verslagen".
-
-**Gedrag zijbalk**
-- Desktop (≥ 901 px): vaste zijbalk 264 px, inklapbaar naar een iconenbalk van 72 px met de knop rechtsboven (sidebar-icoon). Animatie via `width`/`margin-left` (0,3 s, `--ease`), labels vervagen. Keuze wordt onthouden (`localStorage` sleutel `clfl-rail` = `c`/`e`). Instellingen-knop (tandwiel) onderaan opent een pop-over.
-- ≤ 900 px (telefoons, iPad staand, Android-tablets): zijbalk is een lade die van links inschuift met donkere achtergrond (scrim). Openen met menu-icoon in de vaste topbalk; sluiten met kruis/sidebar-knop, scrim, Esc of paginawissel. Houd `--top` aan voor de topbalk-hoogte (incl. safe area).
-- iPad liggend (≥ 901 px) toont de gedokte zijbalk.
-- Zijbalk blijft staan tijdens scrollen (`position:fixed`, eigen scroll als het scherm laag is).
-
-**Thema:** standaard `auto` = volgt het apparaat en reageert live op wijzigingen (CSS `prefers-color-scheme` + `matchMedia`-listener voor `theme-color`). Handmatig Licht/Donker/Auto in Instellingen; sleutel `clfl-theme` (oude sleutel `th` genegeerd). Een klein inline script in `<head>` voorkomt flits; klasse `np` schakelt animaties de eerste frames uit. Tekstgrootte (`fs`) en minder beweging (`mo`) ongewijzigd.
-
-**Ontwerp:** tokens bovenaan `style.css` (`--r`, `--r-s`, `--ease`, `--sh`, `--sh-up`, `--maxw`…). Knoppen/kaarten/tabs/formulieren delen radius, hoogte (min. 44 px), hover-lift en focusring. Inhoud staat in een gecentreerde kolom (max. 1120 px). Verschijn-animatie bij scrollen via `.rv`/`.in` (uit bij "minder beweging" en `prefers-reduced-motion`).
-
-### 8.3 Logboek
-
-**Stap 2 (15-12-2026): uitgevoerd, wacht op akkoord.** Zie §0b voor wat er is gedaan en wat niet. Bestanden aangepast: `cv.html`, `over.html`, `werkplaats.html` (nieuw: samengevoegd), `fotografie.html`, `index.html`, `verslagen.html` (nu doorverwijzing), `verslag-*.html` (terugknop, skip-link), alle zijbalken, `sitemap.xml`, `assets/style.css` (sectie 4c), `assets/app.js` (lightbox, filter, tabs, terug-naar-boven, hash-links).
-
-Technische notities stap 2: pagina's `cv`, `over`, `werkplaats`, `fotografie` hebben bovenaan een `section.cvhead` (eyebrow, h1, lead). Nieuwe klassen: `.skip`, `.eyebrow`, `.lead`, `.anchors`, `.tag`, `.cv` (+ `.cvmain`, `.side`), `.meta`, `.kv`, `.more`, `.note`, `.gal`, `.totop`; lightbox-knoppen worden door `app.js` aangemaakt. Foto's: `data-cat` op `figure`, `data-group` op de sectie, filter via `[data-filter]`. De zijbalk-markup staat nog steeds in elke pagina gekopieerd (F10): wijzig je het menu, pas dan alle 13 bestanden aan.
-
-**Demo-verslagen + F11 (14-12-2026):** uitgevoerd op verzoek, zie §0c. Stap 2 (§0b) is hiermee niet gedaan.
-
-**Repo:** GitHub `Tenqo/Website-` (privé). `main` = huidige build, `Old-website-Build` = oude site. De root-`README.md` bevat een kopie van dit bestand: werk beide bij.
-
-**Volgende: feedback/akkoord van de opdrachtgever op stap 2. Stap 3 en verder pas na akkoord en na ontvangst van de stappenlijst.**
+## 12. Talking to the owner
+The owner writes mostly English, sometimes Dutch. Preferred style: **casual, short, simple words**, laid-back American tone but kid-friendly, no long dashes, no over-politeness. Say what you did, what is still open, and ask at most one question. Always mention what you did **not** test (real devices, real server). If the owner writes Dutch, answer in Dutch.

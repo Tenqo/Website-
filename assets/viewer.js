@@ -3,6 +3,7 @@ const st=k=>{try{return localStorage.getItem(k)}catch(e){return null}},ss=(k,v)=
 const src=k=>{try{if(parent.__imgs)return parent.__imgs[d+'/'+k]}catch(e){}return `assets/img/verslagen/${d}/p-${String(k).padStart(2,'0')}.jpg`};
 let i=0,z=1,fit='w',cont=false,imgs=[];const th=[...document.querySelectorAll('.thumbs button')],inp=$('#pg'),bar=$('#bar');
 const base=()=>fit=='w'?Math.min(860,V.clientWidth-48):(V.clientHeight-48)/1.4142;
+V.addEventListener('error',e=>{if(e.target.tagName=='IMG')e.target.alt='Pagina niet geladen. Pak eerst de hele zip uit.'},true);
 const size=()=>{V.style.setProperty('--w',Math.max(160,base()*z)+'px');$('#zl').textContent=Math.round(z*100)+'%'};
 const mark=()=>{inp.value=i+1;bar.style.width=((i+1)/n*100)+'%';th.forEach((b,j)=>b.setAttribute('aria-current',j==i));th[i]?.scrollIntoView({block:'nearest'});ss('pg-'+d,i+1);try{history.replaceState(null,'','#'+(i+1))}catch(e){}};
 const build=()=>{V.innerHTML='';V.classList.toggle('cont',cont);imgs=[];
